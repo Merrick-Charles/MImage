@@ -95,9 +95,9 @@ El mapa incluido muestra los contornos del mundo y la ubicación de las fotos si
 
 | Qué necesitas | Cómo obtenerlo |
 | --- | --- |
-| El mapa HD de MImage | Abre **Map → Download HD Tiles** |
+| El mapa HD de MImage (**solo China / CN**) | Abre **Map → Download HD Tiles** |
 | Descargar los archivos a mano o instalarlos en otro equipo sin conexión | Descarga la [parte 1][part1] y la [parte 2][part2] y pulsa **Import Tiles** |
-| Solo una ciudad u otra región | Extrae un archivo `.pmtiles` regional de [Protomaps][downloads] |
+| **Europa, EE. UU., Japón u otra región o ciudad** | Ejecuta **`FetchMapTiles.ps1`** en PowerShell (descarga e instala desde [Protomaps][downloads]) |
 
 El paquete [map-tiles-v1][release] cubre China y zonas vecinas (73,4°–135,2° E, 18°–53,6° N, niveles de zoom 0–13). Fuera de estos límites pueden faltar detalles. El archivo ocupa 3.292.325.542 bytes (unos 3,07 GiB, indicados como ~3,14 GB en la aplicación). Reserva **al menos 7 GB libres** en la unidad del sistema durante la descarga y la unión de las partes.
 
@@ -155,7 +155,36 @@ foreach ($n in 1, 2) {
 }
 ```
 
-### Extraer teselas de una región desde internet
+### Extraer teselas de otras regiones (Europa, Japón, EE. UU. o cualquier ciudad)
+
+#### Opción 1: Descarga e instalación en un comando con PowerShell (Recomendado)
+
+Usa [tools/FetchMapTiles.ps1](tools/FetchMapTiles.ps1) para descargar automáticamente `pmtiles.exe`, obtener la compilación diaria más reciente de Protomaps, extraer la región elegida, verificar la cabecera e instalarla en `%LOCALAPPDATA%\MImage\Map\Tiles\default.pmtiles`:
+
+```powershell
+# Menú interactivo (cn, japan, korea, taiwan, hkmo, singapore, usa, canada, uk, europe, australia, world-low o región personalizada)
+irm https://raw.githubusercontent.com/Merrick-Charles/MImage/main/tools/FetchMapTiles.ps1 | iex
+```
+
+También puedes ejecutar el script con parámetros directos:
+
+```powershell
+# Descargar e instalar Europa (maxzoom=12 por defecto; añade -MaxZoom 13 para más detalle urbano)
+.\tools\FetchMapTiles.ps1 -Region europe
+
+# Descargar e instalar Japón, Reino Unido, EE. UU., etc.
+.\tools\FetchMapTiles.ps1 -Region japan
+
+# Guardar en la carpeta actual sin reemplazar el mapa activo
+.\tools\FetchMapTiles.ps1 -Region europe -NoInstall
+
+# Extraer un área personalizada (obtén coordenadas en https://bboxfinder.com/)
+.\tools\FetchMapTiles.ps1 -BBox "138.9,35.2,140.4,36.1" -MaxZoom 15
+```
+
+Al finalizar, vuelve a abrir la pestaña **Map** en MImage.
+
+#### Opción 2: Extracción manual con `pmtiles.exe`
 
 Este ejemplo descarga la zona de Shenzhen desde un archivo remoto sin descargar el mapa mundial completo.
 

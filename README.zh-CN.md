@@ -96,9 +96,9 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\MImage-v1.1.0-win-x64-Portable.zip
 
 | 你的需求 | 操作 |
 | --- | --- |
-| 使用项目发布的高清地图 | 打开 **地图 → 一键下载高清瓦片** |
+| 使用项目发布的高清地图（**仅中国 CN 地区**） | 打开 **地图 → 一键下载高清瓦片** |
 | 应用内下载慢，或要给离线电脑安装 | 下载 [分片 1][part1] 和 [分片 2][part2]，再点 **本地导入** |
-| 只下载一座城市，或需要其他地区 | 用 [Protomaps][downloads] 按范围提取一个 `.pmtiles` 文件 |
+| **欧洲、日本、美国等其他国家或任意城市** | 在 PowerShell 运行 **`FetchMapTiles.ps1`** 一键按区域拉取并安装（基于 [Protomaps][downloads]） |
 
 [项目地图包 map-tiles-v1][release] 的范围为东经 73.4°–135.2°、北纬 18°–53.6°，缩放级别为 0–13。它覆盖中国及周边部分地区，范围外可能没有底图细节。完整文件约 3.07 GiB（3,292,325,542 字节，应用内标为约 3.14 GB）。下载和合并时请在系统盘预留 **至少 7 GB**。
 
@@ -156,7 +156,36 @@ foreach ($n in 1, 2) {
 }
 ```
 
-### 从网上按区域提取地图瓦片
+### 拉取其他地区地图瓦片（欧洲、日本、美国或任意城市）
+
+#### 方式 1：PowerShell 一键拉取并安装（推荐）
+
+使用仓库自带的 [tools/FetchMapTiles.ps1](tools/FetchMapTiles.ps1)，会自动下载官方 `pmtiles.exe`、获取 Protomaps 最新每日构建、按选定区域裁切拉取、校验文件头并安全替换安装到 `%LOCALAPPDATA%\MImage\Map\Tiles\default.pmtiles`：
+
+```powershell
+# 交互式菜单（内置 cn / japan / korea / taiwan / hkmo / singapore / usa / canada / uk / europe / australia / world-low 及自定义范围）
+irm https://raw.githubusercontent.com/Merrick-Charles/MImage/main/tools/FetchMapTiles.ps1 | iex
+```
+
+也可以直接带参数运行本地脚本：
+
+```powershell
+# 下载并安装欧洲地图（默认 maxzoom=12；需要更细街道可加 -MaxZoom 13）
+.\tools\FetchMapTiles.ps1 -Region europe
+
+# 下载并安装日本、英国、美国等预设地区
+.\tools\FetchMapTiles.ps1 -Region japan
+
+# 仅导出到当前目录（europe.pmtiles），不覆盖现有中国地图
+.\tools\FetchMapTiles.ps1 -Region europe -NoInstall
+
+# 自定义经纬度范围（可在 https://bboxfinder.com/ 框选）
+.\tools\FetchMapTiles.ps1 -BBox "138.9,35.2,140.4,36.1" -MaxZoom 15
+```
+
+完成后重新打开 MImage 的 **「地图」** 页即可生效。
+
+#### 方式 2：手动使用 `pmtiles.exe` 提取
 
 以深圳及周边为例，直接从在线 PMTiles 归档提取所需范围，无需下载完整世界地图。
 

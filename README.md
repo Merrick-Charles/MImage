@@ -99,9 +99,9 @@ The bundled map shows world outlines and photo locations offline. For more detai
 
 | What you need | What to do |
 | --- | --- |
-| The MImage HD map | Open **Map → Download HD Tiles** |
+| The MImage HD map (**China / CN**) | Open **Map → Download HD Tiles** |
 | A manual download or installation on an offline PC | Download [part 1][part1] and [part 2][part2], then choose **Import Tiles** |
-| One city or a different region | Extract a regional `.pmtiles` file from [Protomaps][downloads] |
+| **Other countries, Europe, USA, Japan, or any city** | Run **`FetchMapTiles.ps1`** in PowerShell (auto-fetches & installs from [Protomaps][downloads]) |
 
 The [map-tiles-v1 release][release] covers China and parts of neighboring regions (73.4°–135.2° E, 18°–53.6° N, zoom 0–13). Detail may be unavailable outside these bounds. The archive is 3,292,325,542 bytes (about 3.07 GiB, shown as ~3.14 GB in the app). Allow **at least 7 GB free** on the system drive during download and assembly.
 
@@ -159,7 +159,36 @@ foreach ($n in 1, 2) {
 }
 ```
 
-### Extract tiles for a region from an online map
+### Extract tiles for other regions (Europe, Japan, USA, or any city)
+
+#### Option 1: One-Command PowerShell Fetcher (Recommended)
+
+Use [tools/FetchMapTiles.ps1](tools/FetchMapTiles.ps1) to automatically download the official `pmtiles.exe`, resolve the latest Protomaps daily build, extract your chosen region via HTTP Range requests, validate the header, and install it directly into `%LOCALAPPDATA%\MImage\Map\Tiles\default.pmtiles`:
+
+```powershell
+# Interactive menu (cn, japan, korea, taiwan, hkmo, singapore, usa, canada, uk, europe, australia, world-low, custom)
+irm https://raw.githubusercontent.com/Merrick-Charles/MImage/main/tools/FetchMapTiles.ps1 | iex
+```
+
+Or run the script directly with parameters:
+
+```powershell
+# Download and install Europe (default maxzoom=12; add -MaxZoom 13 for finer street detail)
+.\tools\FetchMapTiles.ps1 -Region europe
+
+# Download and install Japan, UK, USA, etc.
+.\tools\FetchMapTiles.ps1 -Region japan
+
+# Save to current folder without replacing your active MImage tiles
+.\tools\FetchMapTiles.ps1 -Region europe -NoInstall
+
+# Extract a custom bounding box (pick coordinates at https://bboxfinder.com/)
+.\tools\FetchMapTiles.ps1 -BBox "138.9,35.2,140.4,36.1" -MaxZoom 15
+```
+
+Reopen or refresh the **Map** tab in MImage after completion.
+
+#### Option 2: Manual extraction with `pmtiles.exe`
 
 This example downloads the area around Shenzhen from a remote archive without fetching the full world map.
 
