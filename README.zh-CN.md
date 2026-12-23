@@ -56,27 +56,25 @@
 
 ## 步骤 1：下载与安装
 
-前往 **[GitHub Releases](https://github.com/Merrick-Charles/MImage/releases)** 选择适合你的版本：
+在 Windows x64 上使用 [MImage v1.1.0](https://github.com/Merrick-Charles/MImage/releases/tag/v1.1.0)，安装版和便携版任选其一。两者都包含思源黑体和基础地图。
 
-| 文件名 | 大小 | 说明 |
+| 下载 | 大小 | 如何选择 |
 | :--- | ---: | :--- |
-| `MImage-v1.1.0-win-x64-Setup.exe` | 30.49 MB | **安装版（推荐）**：用户级免管理员安装、不强制添加右键菜单、可选桌面快捷方式，卸载默认保留 `%LOCALAPPDATA%\MImage` |
-| `MImage-v1.1.0-win-x64-Portable.zip` | 41.32 MB | **便携版**：解压至任意目录，双击 `MImageNew.exe` 直接运行 |
-| `SHA256SUMS.txt` | < 1 KB | SHA-256 校验值清单 |
+| [`MImage-v1.1.0-win-x64-Setup.exe`](https://github.com/Merrick-Charles/MImage/releases/download/v1.1.0/MImage-v1.1.0-win-x64-Setup.exe) | 38.64 MiB | **安装版（推荐）** · 双击运行安装向导，可选择创建桌面快捷方式。 |
+| [`MImage-v1.1.0-win-x64-Portable.zip`](https://github.com/Merrick-Charles/MImage/releases/download/v1.1.0/MImage-v1.1.0-win-x64-Portable.zip) | 53.22 MiB | **便携版** · 完整解压 ZIP，保留所有 DLL 和子文件夹，双击 `MImageNew.exe`。 |
+| [`SHA256SUMS.txt`](https://github.com/Merrick-Charles/MImage/releases/download/v1.1.0/SHA256SUMS.txt) | 199 B | 安装版和便携版的 SHA-256 校验清单。 |
 
-### 可选：核对安装包校验值（PowerShell）
+### 使用 PowerShell 校验下载文件
+
+本次更新沿用原版本号和文件名。在下载目录打开 PowerShell，运行对应文件的命令。结果应与下方注释中的值一致，字母大小写不限。若不一致，请先重新下载，再校验。
+
 ```powershell
-Get-FileHash .\MImage-v1.1.0-win-x64-Setup.exe -Algorithm SHA256
-# 预期值: 2be4dabb2b49df81a9147eb0e2da214b43e351fafef1533faf4b98b5ae5ba436
+Get-FileHash -Algorithm SHA256 -LiteralPath .\MImage-v1.1.0-win-x64-Setup.exe | Select-Object -ExpandProperty Hash
+# cd4dc1cb2bd9f1c2086244279aa34a8ff3013fe5afdfa42ce6cbb647d86784b6
 
-Get-FileHash .\MImage-v1.1.0-win-x64-Portable.zip -Algorithm SHA256
-# 预期值: 4f93d420f65edc6486c39248b2645bfadb534d42d51a269b04201f1ec74638cb
+Get-FileHash -Algorithm SHA256 -LiteralPath .\MImage-v1.1.0-win-x64-Portable.zip | Select-Object -ExpandProperty Hash
+# 8c1ad2de8a35213ddb664ff2699c98b92426dc8355ba519893f00cf50c90ba02
 ```
-
-### 首次启动
-- **安装版**：双击 `MImage-v1.1.0-win-x64-Setup.exe`，跟随向导完成安装并启动。
-- **便携版**：完整解压 ZIP（保留同级 DLL 与子目录），双击 `MImageNew.exe`。
-- 若遇到 SmartScreen 提示，点击 **「更多信息 → 仍要运行」**。
 
 ---
 

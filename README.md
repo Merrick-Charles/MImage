@@ -59,27 +59,25 @@
 
 ## Step 1: Download & Install
 
-Grab the latest release from **[GitHub Releases](https://github.com/Merrick-Charles/MImage/releases)**:
+Choose **one** [MImage v1.1.0](https://github.com/Merrick-Charles/MImage/releases/tag/v1.1.0) download for Windows x64. The installer and portable build include the same app, fonts and base map.
 
-| File | Size | Description |
+| Download | Size | Which one should I use? |
 | :--- | ---: | :--- |
-| `MImage-v1.1.0-win-x64-Setup.exe` | 30.49 MB | **Installer (Recommended)**: per-user install without UAC, no forced context-menu entry, optional desktop shortcut, keeps `%LOCALAPPDATA%\MImage` on uninstall |
-| `MImage-v1.1.0-win-x64-Portable.zip` | 41.32 MB | **Portable**: extract to any folder and run `MImageNew.exe` |
-| `SHA256SUMS.txt` | < 1 KB | SHA-256 checksums |
+| [`MImage-v1.1.0-win-x64-Setup.exe`](https://github.com/Merrick-Charles/MImage/releases/download/v1.1.0/MImage-v1.1.0-win-x64-Setup.exe) | 38.64 MiB | **Installer (recommended)** · Run the wizard. A desktop shortcut is optional. |
+| [`MImage-v1.1.0-win-x64-Portable.zip`](https://github.com/Merrick-Charles/MImage/releases/download/v1.1.0/MImage-v1.1.0-win-x64-Portable.zip) | 53.22 MiB | **Portable** · Extract the entire ZIP and open `MImageNew.exe`. Keep the DLLs and subfolders together. |
+| [`SHA256SUMS.txt`](https://github.com/Merrick-Charles/MImage/releases/download/v1.1.0/SHA256SUMS.txt) | 199 B | SHA-256 checksums for both downloads. |
 
-### Optional: Verify Integrity (PowerShell)
+### Verify your download with PowerShell
+
+These files were refreshed under the same version number. In the download folder, run the command for your file. If the result differs from the value below it, download the file again before opening it.
+
 ```powershell
-Get-FileHash .\MImage-v1.1.0-win-x64-Setup.exe -Algorithm SHA256
-# Expected: 2be4dabb2b49df81a9147eb0e2da214b43e351fafef1533faf4b98b5ae5ba436
+Get-FileHash -Algorithm SHA256 -LiteralPath .\MImage-v1.1.0-win-x64-Setup.exe | Select-Object -ExpandProperty Hash
+# cd4dc1cb2bd9f1c2086244279aa34a8ff3013fe5afdfa42ce6cbb647d86784b6
 
-Get-FileHash .\MImage-v1.1.0-win-x64-Portable.zip -Algorithm SHA256
-# Expected: 4f93d420f65edc6486c39248b2645bfadb534d42d51a269b04201f1ec74638cb
+Get-FileHash -Algorithm SHA256 -LiteralPath .\MImage-v1.1.0-win-x64-Portable.zip | Select-Object -ExpandProperty Hash
+# 8c1ad2de8a35213ddb664ff2699c98b92426dc8355ba519893f00cf50c90ba02
 ```
-
-### First Launch
-- **Installer**: Run `MImage-v1.1.0-win-x64-Setup.exe` and follow the setup wizard.
-- **Portable**: Extract the full ZIP (keeping all DLLs and subfolders together) and launch `MImageNew.exe`.
-- If Windows SmartScreen prompts, click **More info → Run anyway**.
 
 ---
 
