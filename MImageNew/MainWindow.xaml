@@ -1,0 +1,321 @@
+<!-- MImage/MainWindow.xaml — Eagle 4.0 Studio Workbench Shell -->
+<Window x:Class="MImageNew.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid x:Name="RootGrid" Background="{ThemeResource EagleCanvasBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="28"/>
+        </Grid.RowDefinitions>
+
+        <!-- Eagle 4.0 48px Unified Top Studio Toolbar (.toolbar) -->
+        <Border x:Name="TopBar"
+                Grid.Row="0"
+                Height="48"
+                Padding="16,0"
+                Background="{ThemeResource EagleWorkbenchBackgroundBrush}"
+                BorderBrush="{ThemeResource EagleBorderSubtleBrush}"
+                BorderThickness="0,0,0,1">
+            <Grid ColumnSpacing="8"
+                  Margin="0,0,140,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="224"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Brand Region aligned with 240px Sidebar -->
+                <StackPanel x:Name="BrandRegion"
+                            Grid.Column="0"
+                            Orientation="Horizontal"
+                            Spacing="8"
+                            VerticalAlignment="Center"
+                            Background="Transparent">
+                    <Button x:Name="SidebarToggleButton"
+                            Style="{StaticResource EagleIconButtonStyle}"
+                            Click="OnSidebarToggleClick">
+                        <FontIcon Glyph="&#xE700;" FontSize="16"/>
+                    </Button>
+                    <Image Width="20"
+                           Height="20"
+                           VerticalAlignment="Center"
+                           Source="Assets/Square44x44Logo.scale-200.png"/>
+                    <TextBlock Text="MImage"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               Foreground="{ThemeResource EagleTextPrimaryBrush}"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Quick Import Actions -->
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            Spacing="8"
+                            VerticalAlignment="Center">
+                    <Button x:Name="ImportFolderButton" Style="{StaticResource EagleToolbarButtonStyle}"
+                            Click="OnImportFolderClick">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE8B7;" FontSize="12" Foreground="{ThemeResource EagleTextSecondaryBrush}"/>
+                            <TextBlock x:Name="ImportFolderLabel" FontSize="12" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="ImportFileButton" Style="{StaticResource EagleToolbarButtonStyle}"
+                            Padding="8,4"
+                            Click="OnImportImageFileClick">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xEB9F;" FontSize="12" Foreground="{ThemeResource EagleTextSecondaryBrush}"/>
+                            <TextBlock x:Name="ImportFilesLabel" FontSize="12" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <!-- Window Drag Region -->
+                <Border x:Name="TitleBarDragRegion"
+                        Grid.Column="2"
+                        MinWidth="40"
+                        VerticalAlignment="Stretch"
+                        Background="Transparent"/>
+
+                <!-- Right Compact Search Box + Mode Selector -->
+                <StackPanel x:Name="SearchContainer"
+                            Grid.Column="3"
+                            Orientation="Horizontal"
+                            Spacing="8"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Right">
+                    <ComboBox x:Name="SearchModeBox"
+                              Width="112"
+                              VerticalAlignment="Center"
+                              SelectionChanged="OnSearchModeChanged">
+                        <ComboBoxItem x:Name="SmartOption" Tag="smart"/>
+                        <ComboBoxItem x:Name="AiOption" Tag="clip"/>
+                        <ComboBoxItem x:Name="ExactOption" Tag="exact"/>
+                    </ComboBox>
+                    <Grid>
+                        <AutoSuggestBox x:Name="SearchBox"
+                                    Width="248"
+                                    VerticalAlignment="Center"
+                                    QueryIcon="Find"
+                                    QuerySubmitted="OnSearchQuerySubmitted"
+                                    TextChanged="OnSearchTextChanged"/>
+                        <Border x:Name="SearchFocusLine" Height="2" CornerRadius="1"
+                                Background="{ThemeResource EaglePrimaryAccentBrush}"
+                                VerticalAlignment="Bottom" IsHitTestVisible="False"
+                                Visibility="Collapsed"/>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Eagle 3-Column Workbench Body (Left 240px Sidebar + Center/Right ContentFrame) -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="240" x:Name="SidebarColumn"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border x:Name="SidebarPanel" Grid.ColumnSpan="2"
+                    Width="240" HorizontalAlignment="Left" Canvas.ZIndex="1"
+                    Background="{ThemeResource EagleWorkbenchBackgroundBrush}"
+                    BorderBrush="{ThemeResource EagleBorderSubtleBrush}"
+                    BorderThickness="0">
+                <NavigationView x:Name="SideNav"
+                                Width="240"
+                                HorizontalAlignment="Left"
+                                PaneDisplayMode="Left"
+                                OpenPaneLength="240"
+                                CompactPaneLength="48"
+                                CompactModeThresholdWidth="0"
+                                ExpandedModeThresholdWidth="0"
+                                IsPaneOpen="True"
+                                IsPaneToggleButtonVisible="False"
+                                IsTitleBarAutoPaddingEnabled="False"
+                                IsSettingsVisible="False"
+                                IsBackButtonVisible="Collapsed"
+                                Background="{ThemeResource EagleWorkbenchBackgroundBrush}"
+                                ItemInvoked="OnNavItemInvoked"
+                                SelectionChanged="OnNavSelectionChanged"
+                                RightTapped="OnNavRightTapped">
+                    <NavigationView.MenuItems>
+                        <NavigationViewItem x:Name="AllPhotosNav" Tag="all">
+                            <NavigationViewItem.Icon>
+                                <FontIcon Glyph="&#xE8B9;" FontSize="16"/>
+                            </NavigationViewItem.Icon>
+                        </NavigationViewItem>
+                        <NavigationViewItem x:Name="MapNav" Tag="map">
+                            <NavigationViewItem.Icon>
+                                <FontIcon Glyph="&#xE707;" FontSize="16"/>
+                            </NavigationViewItem.Icon>
+                        </NavigationViewItem>
+                        <NavigationViewItem x:Name="SettingsNav" Tag="settings">
+                            <NavigationViewItem.Icon>
+                                <FontIcon Glyph="&#xE713;" FontSize="16"/>
+                            </NavigationViewItem.Icon>
+                        </NavigationViewItem>
+                        <NavigationViewItemSeparator/>
+                        <NavigationViewItem x:Name="NewAlbumNav" Tag="newAlbum" SelectsOnInvoked="False">
+                            <NavigationViewItem.Icon>
+                                <FontIcon Glyph="&#xE710;" FontSize="16"/>
+                            </NavigationViewItem.Icon>
+                        </NavigationViewItem>
+                    </NavigationView.MenuItems>
+                </NavigationView>
+            </Border>
+
+            <Frame x:Name="ContentFrame"
+                   Grid.Column="1"
+                   Background="{ThemeResource EagleCanvasBackgroundBrush}">
+                <Frame.ContentTransitions>
+                    <TransitionCollection><NavigationThemeTransition/></TransitionCollection>
+                </Frame.ContentTransitions>
+            </Frame>
+        </Grid>
+
+        <!-- Eagle 28px Compact Studio Footer & Task Scheduler Center -->
+        <Border Grid.Row="2"
+                Height="28"
+                Padding="16,0"
+                Background="{ThemeResource EagleWorkbenchBackgroundBrush}"
+                BorderBrush="{ThemeResource EagleBorderSubtleBrush}"
+                BorderThickness="0,1,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock x:Name="StatusText"
+                           Grid.Column="0"
+                           VerticalAlignment="Center"
+                           FontSize="12"
+                           Typography.NumeralAlignment="Tabular"
+                           Foreground="{ThemeResource EagleTextTertiaryBrush}"/>
+
+                <!-- Eagle Task Center & Scheduler Status Indicator -->
+                <Button x:Name="TaskCenterButton"
+                        Grid.Column="1"
+                        Style="{StaticResource EagleToolbarButtonStyle}"
+                        Padding="8,2"
+                        Height="24">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ProgressRing x:Name="TaskProgressRing"
+                                      Width="12"
+                                      Height="12"
+                                      IsActive="False"
+                                      Foreground="{ThemeResource EaglePrimaryAccentBrush}"/>
+                        <TextBlock x:Name="TaskStatusSummary"
+                                   FontSize="12"
+                                   Typography.NumeralAlignment="Tabular"
+                                   Foreground="{ThemeResource EagleTextSecondaryBrush}"
+                                   VerticalAlignment="Center"/>
+                        <FontIcon Glyph="&#xE70D;" FontSize="12" Foreground="{ThemeResource EagleTextTertiaryBrush}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <Button.Flyout>
+                        <Flyout x:Name="TaskCenterFlyout" Placement="TopEdgeAlignedRight">
+                            <StackPanel Width="332" Spacing="12">
+                                <!-- Header -->
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                        <FontIcon Glyph="&#xE950;" FontSize="14" Foreground="{ThemeResource EagleTextSecondaryBrush}"/>
+                                        <TextBlock x:Name="BackgroundTasksLabel" FontSize="13" FontWeight="SemiBold" Foreground="{ThemeResource EagleTextPrimaryBrush}"/>
+                                    </StackPanel>
+                                    <Border Grid.Column="1" x:Name="TaskCenterStateBadge"
+                                            Padding="8,2" CornerRadius="4"
+                                            Background="{ThemeResource EaglePositiveBackgroundBrush}">
+                                        <TextBlock x:Name="TaskCenterStateText" FontSize="12" FontWeight="SemiBold" Foreground="{ThemeResource EaglePositiveBrush}"/>
+                                    </Border>
+                                </Grid>
+
+                                <!-- Thread Pool Status (Tinted Well) -->
+                                <Border Background="{ThemeResource EagleElevatedSurfaceBrush}"
+                                        BorderBrush="{ThemeResource EagleBorderSubtleBrush}"
+                                        BorderThickness="1"
+                                        Padding="12,8"
+                                        CornerRadius="4">
+                                    <StackPanel Spacing="8">
+                                        <Grid>
+                                            <TextBlock x:Name="ConcurrencyLabel" FontSize="12" Foreground="{ThemeResource EagleTextSecondaryBrush}"/>
+                                            <TextBlock x:Name="ThreadPoolUsageText" HorizontalAlignment="Right" FontSize="12" Typography.NumeralAlignment="Tabular" Foreground="{ThemeResource EagleTextPrimaryBrush}"/>
+                                        </Grid>
+                                        <ProgressBar x:Name="ThreadPoolProgressBar" Maximum="6" Value="0" Height="4" Foreground="{ThemeResource EaglePrimaryAccentBrush}"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Priority Queues Breakdown -->
+                                <StackPanel Spacing="4">
+                                    <TextBlock x:Name="TaskDetailsLabel" FontSize="12" FontWeight="SemiBold" Foreground="{ThemeResource EagleTextTertiaryBrush}" Margin="0,0,0,2"/>
+                                    <Grid Margin="0,2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="PreviewsLabel" FontSize="12" Foreground="{ThemeResource EagleTextSecondaryBrush}"/>
+                                        <TextBlock x:Name="CriticalQueueText" Grid.Column="1" FontSize="12" Typography.NumeralAlignment="Tabular" Foreground="{ThemeResource EagleTextPrimaryBrush}"/>
+                                    </Grid>
+                                    <Grid Margin="0,2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="VisibleThumbnailsLabel" FontSize="12" Foreground="{ThemeResource EagleTextSecondaryBrush}"/>
+                                        <TextBlock x:Name="HighQueueText" Grid.Column="1" FontSize="12" Typography.NumeralAlignment="Tabular" Foreground="{ThemeResource EagleTextPrimaryBrush}"/>
+                                    </Grid>
+                                    <Grid Margin="0,2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="NearbyPreviewsLabel" FontSize="12" Foreground="{ThemeResource EagleTextSecondaryBrush}"/>
+                                        <TextBlock x:Name="NormalQueueText" Grid.Column="1" FontSize="12" Typography.NumeralAlignment="Tabular" Foreground="{ThemeResource EagleTextPrimaryBrush}"/>
+                                    </Grid>
+                                    <Grid Margin="0,2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="BackgroundThumbnailsLabel" FontSize="12" Foreground="{ThemeResource EagleTextSecondaryBrush}"/>
+                                        <TextBlock x:Name="LowQueueText" Grid.Column="1" FontSize="12" Typography.NumeralAlignment="Tabular" Foreground="{ThemeResource EagleTextPrimaryBrush}"/>
+                                    </Grid>
+                                </StackPanel>
+
+                                <!-- Controls -->
+                                <Border BorderBrush="{ThemeResource EagleBorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+                                    <Grid ColumnSpacing="8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Button x:Name="ToggleMaintenanceButton"
+                                                Grid.Column="0"
+                                                Style="{StaticResource EagleToolbarButtonStyle}"
+                                                HorizontalAlignment="Stretch"
+                                                Click="OnToggleMaintenanceClick">
+                                            <TextBlock x:Name="ToggleMaintenanceText" FontSize="12"/>
+                                        </Button>
+                                        <Button Grid.Column="1"
+                                                Style="{StaticResource EagleToolbarButtonStyle}"
+                                                HorizontalAlignment="Stretch"
+                                                Click="OnRefreshSchedulerStatsClick">
+                                            <TextBlock x:Name="RefreshLabel" FontSize="12"/>
+                                        </Button>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
+            </Grid>
+        </Border>
+        <!-- Keep undo reachable when removing the last photo navigates back. -->
+        <StackPanel x:Name="RemovalNotices" Grid.Row="1"
+                    HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                    Margin="16" Spacing="8" Canvas.ZIndex="10"/>
+    </Grid>
+</Window>

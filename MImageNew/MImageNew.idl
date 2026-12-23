@@ -1,0 +1,32 @@
+namespace MImageNew
+{
+    [default_interface]
+    runtimeclass MainWindow : Microsoft.UI.Xaml.Window
+    {
+        MainWindow();
+    }
+
+    [default_interface]
+    runtimeclass ImageGridPage : Microsoft.UI.Xaml.Controls.Page
+    {
+        ImageGridPage();
+    }
+
+    [default_interface]
+    runtimeclass PreviewPage : Microsoft.UI.Xaml.Controls.Page
+    {
+        PreviewPage();
+    }
+
+    [default_interface]
+    runtimeclass MapPage : Microsoft.UI.Xaml.Controls.Page
+    {
+        MapPage();
+    }
+
+    [default_interface]
+    runtimeclass SettingsPage : Microsoft.UI.Xaml.Controls.Page
+    {
+        SettingsPage();
+    }
+}

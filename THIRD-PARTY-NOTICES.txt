@@ -1,0 +1,65 @@
+MImage — Third-Party Software Notices
+======================================
+
+MImage is licensed under the GNU General Public License v3.0 (GPL-3.0-or-later).
+This distribution includes or dynamically links the following third-party components:
+
+1. Microsoft Windows App SDK & WinUI 3
+   License: MIT / Microsoft Software License Terms
+   https://github.com/microsoft/WindowsAppSDK
+
+2. Microsoft WebView2 SDK
+   License: Microsoft WebView2 SDK License
+   https://developer.microsoft.com/microsoft-edge/webview2/
+
+3. SQLite (sqlite3)
+   License: Public Domain
+   https://www.sqlite.org/
+
+4. LibRaw (raw_r.dll)
+   License: LGPL-2.1 / CDDL-1.0
+   https://www.libraw.org/
+
+5. libheif (heif.dll)
+   License: LGPL-3.0
+   https://github.com/strukturag/libheif
+
+6. libde265 (libde265.dll)
+   License: LGPL-3.0
+   https://github.com/strukturag/libde265
+
+7. x265 (libx265.dll)
+   License: GPL-2.0-or-later
+   https://www.videolan.org/developers/x265.html
+
+8. libjpeg-turbo (jpeg62.dll, turbojpeg.dll)
+   License: IJG / Modified BSD / zlib
+   https://libjpeg-turbo.org/
+
+9. Little CMS 2 (lcms2-2.dll)
+   License: MIT
+   https://www.littlecms.com/
+
+10. JasPer (jasper.dll)
+    License: JasPer License v2.0
+    https://github.com/jasper-software/jasper
+
+11. zlib (z.dll)
+    License: zlib License
+    https://zlib.net/
+
+12. nlohmann/json
+    License: MIT
+    https://github.com/nlohmann/json
+
+13. MapLibre GL JS & PMTiles JS (bundled under Map/vendor)
+    License: BSD-3-Clause
+    https://maplibre.org/  |  https://protomaps.com/
+
+14. Offline Geocoder & Map Data
+    Derived from OpenStreetMap / GeoNames data (ODbL / CC-BY-4.0).
+
+15. Source Han Sans CN VF 2.005 (Map/vendor/source-han-sans/SourceHanSansCN-VF.ttf)
+    Copyright 2014-2025 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+    License: SIL Open Font License 1.1 (Map/vendor/source-han-sans/LICENSE.txt)
+    https://github.com/adobe-fonts/source-han-sans

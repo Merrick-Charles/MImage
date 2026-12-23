@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MImage</title>
+    <meta name="description" content="MImage 本地离线照片地理位置与足迹聚合浏览地图">
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'none'; script-src 'self' blob:; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://mimage.local https://mimage-thumbnails.local https://mimage-tiles.local; connect-src 'self' blob: https://mimage.local https://mimage-thumbnails.local https://mimage-tiles.local; font-src 'self' data:;">
+    <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+    <style>
+        /* Hallmark · built: MImage · genre: modern-minimal · shape: app screen · v2.0.0 */
+        @font-face {
+            font-family: "Source Han Sans CN VF";
+            src: url("vendor/source-han-sans/SourceHanSansCN-VF.ttf") format("truetype");
+            font-weight: 250 900;
+            font-display: swap;
+        }
+
+        :root {
+            --color-paper: #f5f6f8;
+            --color-workbench: rgba(252, 253, 255, 0.96);
+            --color-elevated: #e8ecf1;
+            --color-ink: #1d2129;
+            --color-ink-2: #4e5969;
+            --color-rule: rgba(29, 33, 41, 0.14);
+            --color-accent: #006be6;
+            --color-accent-hover: #005ec4;
+            --color-accent-active: #004c9e;
+            --color-accent-ink: #f8fafd;
+            --color-focus: #0072ef;
+            --color-warn-ink: #78350f;
+            --color-warn-bg: rgba(254, 243, 199, 0.94);
+            --color-warn-rule: rgba(217, 119, 6, 0.34);
+            --color-thumb-bg: #e4e7ec;
+            --color-thumb-frame: #f8fafd;
+            --color-badge-bg: rgba(18, 20, 24, 0.84);
+            --color-badge-ink: #f8fafd;
+            --color-badge-rule: rgba(248, 250, 253, 0.78);
+            --color-ctrl-hover: rgba(29, 33, 41, 0.06);
+            --shadow-banner: 0 2px 8px rgba(18, 20, 24, 0.10);
+            --shadow-thumb: 0 4px 14px rgba(18, 20, 24, 0.24);
+            --shadow-thumb-hover: 0 8px 20px rgba(18, 20, 24, 0.32);
+            --shadow-popup: 0 4px 16px rgba(18, 20, 24, 0.16);
+            --font-body: "Source Han Sans CN VF", "Source Han Sans SC", "Microsoft YaHei UI", sans-serif;
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        html[data-theme="dark"] {
+            --color-paper: #18191c;
+            --color-workbench: rgba(31, 32, 35, 0.96);
+            --color-elevated: #25262b;
+            --color-ink: #f8f9fb;
+            --color-ink-2: #c9cdd4;
+            --color-rule: rgba(248, 249, 251, 0.14);
+            --color-accent: #3297ff;
+            --color-accent-hover: #4ca6ff;
+            --color-accent-active: #1a7ce0;
+            --color-accent-ink: #0b111a;
+            --color-focus: #3297ff;
+            --color-warn-ink: #fde68a;
+            --color-warn-bg: rgba(45, 36, 20, 0.94);
+            --color-warn-rule: rgba(240, 180, 41, 0.36);
+            --color-thumb-bg: #25262b;
+            --color-thumb-frame: #2f3239;
+            --color-badge-bg: rgba(18, 20, 24, 0.88);
+            --color-badge-ink: #f8fafd;
+            --color-badge-rule: rgba(248, 249, 251, 0.42);
+            --color-ctrl-hover: rgba(248, 249, 251, 0.08);
+            --shadow-banner: 0 2px 10px rgba(8, 9, 12, 0.42);
+            --shadow-thumb: 0 4px 14px rgba(8, 9, 12, 0.52);
+            --shadow-thumb-hover: 0 8px 20px rgba(8, 9, 12, 0.68);
+            --shadow-popup: 0 6px 18px rgba(8, 9, 12, 0.52);
+        }
+
+        html {
+            scrollbar-color: var(--color-rule) transparent;
+        }
+
+        ::selection {
+            background: var(--color-accent);
+            color: var(--color-accent-ink);
+        }
+
+        html, body, #map {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow-x: clip;
+        }
+
+        body {
+            overflow-y: hidden;
+            background: var(--color-paper);
+            color: var(--color-ink);
+        }
+
+        body, .maplibregl-map, .maplibregl-popup, .maplibregl-map button {
+            font-family: var(--font-body);
+        }
+
+        @keyframes stateBannerEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #empty-state,
+        #tile-state,
+        #coverage-state {
+            position: absolute;
+            left: 12px;
+            z-index: 5;
+            display: none;
+            max-width: min(360px, calc(100vw - 24px));
+            padding: 8px 12px;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 13px;
+            line-height: 1.4;
+            font-variant-numeric: tabular-nums;
+            animation: stateBannerEnter 180ms var(--ease-out) both;
+        }
+
+        #empty-state {
+            top: 12px;
+            color: var(--color-ink);
+            background: var(--color-workbench);
+            border: 1px solid var(--color-rule);
+            box-shadow: var(--shadow-banner);
+        }
+
+        #tile-state {
+            bottom: 28px;
+            color: var(--color-warn-ink);
+            background: var(--color-warn-bg);
+            border: 1px solid var(--color-warn-rule);
+            font-size: 12px;
+        }
+
+        #coverage-state {
+            top: 12px;
+            color: var(--color-ink);
+            background: var(--color-workbench);
+            border: 1px solid var(--color-rule);
+            box-shadow: var(--shadow-banner);
+        }
+
+        .photo-marker {
+            width: 74px;
+            height: 74px;
+            border: 0;
+            padding: 0;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .maplibregl-marker.photo-map-marker {
+            z-index: 20;
+        }
+
+        .maplibregl-marker.photo-map-marker:hover {
+            z-index: 30;
+        }
+
+        .thumb-stack {
+            position: relative;
+            display: block;
+            width: 74px;
+            height: 74px;
+        }
+
+        .thumb-slot {
+            position: absolute;
+            width: 52px;
+            height: 52px;
+            object-fit: cover;
+            background: var(--color-thumb-bg);
+            border: 2px solid var(--color-thumb-frame);
+            border-radius: 8px;
+            box-shadow: var(--shadow-thumb);
+            box-sizing: border-box;
+            transition: box-shadow 180ms var(--ease-out), border-color 180ms var(--ease-out);
+        }
+
+        .thumb-1 {
+            left: 11px;
+            top: 12px;
+            z-index: 4;
+            transform: rotate(0deg);
+        }
+
+        .thumb-2 {
+            left: 16px;
+            top: 7px;
+            z-index: 3;
+            transform: rotate(5deg);
+        }
+
+        .thumb-3 {
+            left: 6px;
+            top: 9px;
+            z-index: 2;
+            transform: rotate(-6deg);
+        }
+
+        .thumb-4 {
+            left: 14px;
+            top: 17px;
+            z-index: 1;
+            transform: rotate(9deg);
+        }
+
+        /* Hallmark Gate 11: keep imagery scale fixed on hover; apply feedback to outer frame & count badge */
+        .photo-marker:hover .thumb-slot {
+            border-color: var(--color-accent);
+            box-shadow: var(--shadow-thumb-hover);
+        }
+
+        .thumb-empty {
+            background: var(--color-elevated);
+        }
+
+        .photo-count {
+            position: absolute;
+            right: 4px;
+            bottom: 4px;
+            z-index: 5;
+            min-width: 24px;
+            height: 24px;
+            padding: 0 8px;
+            border-radius: 12px;
+            color: var(--color-badge-ink);
+            background: var(--color-badge-bg);
+            border: 1px solid var(--color-badge-rule);
+            font-size: 12px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            line-height: 22px;
+            text-align: center;
+            box-sizing: border-box;
+            transition: color 180ms var(--ease-out), background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+        }
+
+        .photo-marker:hover .photo-count {
+            color: var(--color-accent-ink);
+            background: var(--color-accent);
+            border-color: var(--color-accent-ink);
+        }
+
+        .photo-marker:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 2px;
+            border-radius: 8px;
+        }
+
+        .maplibregl-ctrl-attrib {
+            max-width: min(420px, calc(100vw - 24px));
+        }
+
+        html[data-theme="dark"] .maplibregl-ctrl-group {
+            background: var(--color-workbench);
+            border: 1px solid var(--color-rule);
+        }
+
+        html[data-theme="dark"] .maplibregl-ctrl-group button + button {
+            border-top-color: var(--color-rule);
+        }
+
+        html[data-theme="dark"] .maplibregl-ctrl-group button:not(:disabled):hover {
+            background-color: var(--color-ctrl-hover);
+        }
+
+        html[data-theme="dark"] .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+            filter: invert(0.92);
+        }
+
+        html[data-theme="dark"] .maplibregl-ctrl-attrib {
+            background: var(--color-workbench);
+            color: var(--color-ink-2);
+        }
+
+        html[data-theme="dark"] .maplibregl-ctrl-attrib a {
+            color: var(--color-accent);
+        }
+
+        /* Custom map popup styles */
+        .map-popup {
+            padding: 8px 12px;
+            text-align: center;
+        }
+
+        .map-popup-text {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-ink);
+            margin-bottom: 8px;
+            margin-right: 12px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .map-popup-btn {
+            font-size: 12px;
+            color: var(--color-accent-ink);
+            background-color: var(--color-accent);
+            border: none;
+            border-radius: 4px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 160ms var(--ease-out), transform 120ms var(--ease-out);
+        }
+
+        .map-popup-btn:hover {
+            background-color: var(--color-accent-hover);
+        }
+
+        .map-popup-btn:active {
+            background-color: var(--color-accent-active);
+            transform: scale(0.98);
+        }
+
+        .map-popup-btn:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 2px;
+        }
+
+        .custom-map-popup .maplibregl-popup-content {
+            background: var(--color-workbench);
+            color: var(--color-ink);
+            border-radius: 8px;
+            box-shadow: var(--shadow-popup);
+            border: 1px solid var(--color-rule);
+            padding: 12px 16px;
+        }
+
+        .custom-map-popup .maplibregl-popup-close-button {
+            color: var(--color-ink-2);
+        }
+
+        .custom-map-popup .maplibregl-popup-close-button:hover {
+            background-color: var(--color-ctrl-hover);
+        }
+
+        .custom-map-popup.maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
+            border-top-color: var(--color-workbench);
+        }
+
+        .custom-map-popup.maplibregl-popup-anchor-top .maplibregl-popup-tip {
+            border-bottom-color: var(--color-workbench);
+        }
+
+        .custom-map-popup.maplibregl-popup-anchor-left .maplibregl-popup-tip {
+            border-right-color: var(--color-workbench);
+        }
+
+        .custom-map-popup.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+            border-left-color: var(--color-workbench);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #empty-state,
+            #tile-state,
+            #coverage-state {
+                animation: none;
+            }
+            .thumb-slot,
+            .photo-count,
+            .map-popup-btn {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <div id="empty-state"></div>
+    <div id="tile-state"></div>
+    <div id="coverage-state"></div>
+    <script src="vendor/maplibre/maplibre-gl.js"></script>
+    <script src="vendor/pmtiles/pmtiles.js"></script>
+    <script src="map.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+# =============================================================================
+# MImage — Git Ignore Rules
+# =============================================================================
+
+# --- Private / internal documentation & local tooling ---
+docs/
+DESIGN.md
+AGENTS.md
+aoci.txt
+aoci.code.txt
+aoci.meta.txt
+tools/aoci/
+tools/aoci-*/
+tools/ai_probe/
+
+# --- Large binary data & AI runtime (distributed separately or installed locally) ---
+/models/
+.venv-ai/
+MImageNew/Map/Tiles/*.pmtiles
+MImageNew/Map/Tiles/*.part*
+dist/
+github_upload/
+AppPackages/
+
+# --- Visual Studio / MSBuild / C++ / WinUI build outputs ---
+x64/
+x86/
+ARM64/
+Debug/
+Release/
+MImageNew/x64/
+MImageNew/x86/
+MImageNew/ARM64/
+MImageNew/Generated Files/
+MImageNew/AppX/
+tools/x64/
+_verify_build/
+_verify_obj/
+*.obj
+*.o
+*.pch
+*.pdb
+*.idb
+*.ipdb
+*.iobj
+*.ilk
+*.exp
+*.lib
+*.tlog
+*.log
+*.tmp
+*.lastbuildstate
+*.recipe
+*.appxrecipe
+*.pri
+*.xbf
+*.winmd
+*.msix
+*.msixbundle
+*.appx
+*.appxsym
+*.cer
+*.pfx
+*.p12
+*.exe
+*.dll
+*.zip
+*.7z
+*.tar.gz
+*.part1
+*.part2
+test_dialog.obj
+
+# --- NuGet & vcpkg package caches (restored via packages.config & vcpkg.json) ---
+packages/
+vcpkg_installed/
+MImageNew/vcpkg_installed/
+
+# --- Python caches ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# --- IDE, local agent, and scratch directories ---
+.vs/
+.vscode/
+.idea/
+.codegraph/
+.aoci/
+.agents/
+.claude/
+.work-*
+_import_test/
+_raw_thumb_stress/
+_openai_skills_ref/
+_reference_*
+_skill_src_*
+codex_io_monitor/
+*.user
+*.suo
+*.db-wal
+*.db-shm
+Thumbs.db
+Desktop.ini

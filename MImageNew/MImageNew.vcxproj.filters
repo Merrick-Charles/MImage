@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml" />
+    <ResourceCompile Include="MImage.rc" />
+    <ClInclude Include="Resource.h" />
+    <None Include="Assets\MImage.ico">
+      <Filter>Assets</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="MainWindow.xaml" />
+    <Page Include="Views\ImageGridPage.xaml" />
+    <Page Include="Views\PreviewPage.xaml" />
+    <Page Include="Views\MapPage.xaml" />
+    <Page Include="Views\SettingsPage.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="pch.cpp" />
+    <ClCompile Include="$(GeneratedFilesDir)module.g.cpp" />
+    <ClCompile Include="Core\CacheManager.cpp" />
+    <ClCompile Include="Core\DiagnosticLog.cpp" />
+    <ClCompile Include="Core\OfflineGeocoder.cpp" />
+    <ClCompile Include="Core\AiSyncCoordinator.cpp" />
+    <ClCompile Include="Core\PhotoManager.cpp" />
+    <ClCompile Include="Core\ScanManager.cpp" />
+    <ClCompile Include="Data\AlbumRepository.cpp" />
+    <ClCompile Include="Data\Database.cpp" />
+    <ClCompile Include="Data\ImageRepository.cpp" />
+    <ClCompile Include="Data\LocationRepository.cpp" />
+    <ClCompile Include="Data\TagRepository.cpp" />
+    <ClCompile Include="Image\ExifReader.cpp" />
+    <ClCompile Include="Image\ImageDecoder.cpp" />
+    <ClCompile Include="Image\SourceIoGate.cpp" />
+    <ClCompile Include="Image\ThumbnailGenerator.cpp" />
+    <ClCompile Include="Task\TaskQueue.cpp" />
+    <ClCompile Include="Watcher\FileWatcher.cpp" />
+    <ClCompile Include="ViewModels\ImageGridViewModel.cpp" />
+    <ClCompile Include="ViewModels\PreviewViewModel.cpp" />
+    <ClCompile Include="ViewModels\MapViewModel.cpp" />
+    <ClCompile Include="Views\ImageGridPage.xaml.cpp" />
+    <ClCompile Include="Views\PreviewPage.xaml.cpp" />
+    <ClCompile Include="Views\MapPage.xaml.cpp" />
+    <ClCompile Include="Views\SettingsPage.xaml.cpp" />
+    <ClCompile Include="GeneratedFactories.cpp" />
+    <ClCompile Include="EarlyMain.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="Core\AiPreferences.h" />
+    <ClInclude Include="Core\AiSyncCoordinator.h" />
+    <ClInclude Include="Core\CacheManager.h" />
+    <ClInclude Include="Core\DiagnosticLog.h" />
+    <ClInclude Include="Core\OfflineGeocoder.h" />
+    <ClInclude Include="Core\AppSettings.h" />
+    <ClInclude Include="Core\PathHelpers.h" />
+    <ClInclude Include="Core\PhotoManager.h" />
+    <ClInclude Include="Core\ScanManager.h" />
+    <ClInclude Include="Data\AlbumRepository.h" />
+    <ClInclude Include="Data\Database.h" />
+    <ClInclude Include="Data\ImageRepository.h" />
+    <ClInclude Include="Data\LocationRepository.h" />
+    <ClInclude Include="Data\SqliteHelpers.h" />
+    <ClInclude Include="Data\TagRepository.h" />
+    <ClInclude Include="Image\ExifReader.h" />
+    <ClInclude Include="Image\ImageDecoder.h" />
+    <ClInclude Include="Image\MediaRequest.h" />
+    <ClInclude Include="Image\SourceIoGate.h" />
+    <ClInclude Include="Image\ThumbnailGenerator.h" />
+    <ClInclude Include="Models\AlbumItem.h" />
+    <ClInclude Include="Models\ImageItem.h" />
+    <ClInclude Include="Models\LocationItem.h" />
+    <ClInclude Include="Task\TaskQueue.h" />
+    <ClInclude Include="Watcher\FileWatcher.h" />
+    <ClInclude Include="ViewModels\ImageGridViewModel.h" />
+    <ClInclude Include="ViewModels\PreviewViewModel.h" />
+    <ClInclude Include="ViewModels\MapViewModel.h" />
+    <ClInclude Include="Views\ImageGridPage.xaml.h" />
+    <ClInclude Include="Views\PreviewPage.xaml.h" />
+    <ClInclude Include="Views\MapPage.xaml.h" />
+    <ClInclude Include="Views\SettingsPage.xaml.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Assets\Wide310x150Logo.scale-200.png">
+      <Filter>Assets</Filter>
+    </Image>
+    <Image Include="Assets\StoreLogo.png">
+      <Filter>Assets</Filter>
+    </Image>
+    <Image Include="Assets\Square150x150Logo.scale-200.png">
+      <Filter>Assets</Filter>
+    </Image>
+    <Image Include="Assets\Square44x44Logo.targetsize-24_altform-unplated.png">
+      <Filter>Assets</Filter>
+    </Image>
+    <Image Include="Assets\Square44x44Logo.scale-200.png">
+      <Filter>Assets</Filter>
+    </Image>
+    <Image Include="Assets\SplashScreen.scale-200.png">
+      <Filter>Assets</Filter>
+    </Image>
+    <Image Include="Assets\LockScreenLogo.scale-200.png">
+      <Filter>Assets</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Assets">
+      <UniqueIdentifier>{ff565241-ba50-4688-ba8e-dccf325e9818}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Map">
+      <UniqueIdentifier>{a9b20892-f5e3-4a08-a547-9db6d96dc1d3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Map\leaflet">
+      <UniqueIdentifier>{f66cc643-7b0d-412c-a2ec-f3df488a5ccb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Map\vendor">
+      <UniqueIdentifier>{ea213b53-07a2-48e0-bc22-186f7793ac76}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Map\Tiles">
+      <UniqueIdentifier>{ddc306bb-69b7-4bb3-adc8-299982b16076}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="readme.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Manifest Include="app.manifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Midl Include="MImageNew.idl" />
+  </ItemGroup>
+  <ItemGroup>
+    <AppxManifest Include="Package.appxmanifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Map\map.html">
+      <Filter>Map</Filter>
+    </Content>
+    <Content Include="Map\map.js">
+      <Filter>Map</Filter>
+    </Content>
+    <Content Include="Map\vendor\**\*.*">
+      <Filter>Map\vendor</Filter>
+    </Content>
+    <Content Include="Map\Tiles\**\*.*">
+      <Filter>Map\Tiles</Filter>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Natvis Include="$(MSBuildThisFileDirectory)..\..\natvis\wil.natvis" />
+    <Natvis Include="$(MSBuildThisFileDirectory)..\..\natvis\wil.natstepfilter" />
+  </ItemGroup>
+</Project>

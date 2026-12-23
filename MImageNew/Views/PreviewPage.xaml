@@ -1,0 +1,474 @@
+<!-- MImage/Views/PreviewPage.xaml — Eagle 4.0 Studio Preview Workbench -->
+<Page x:Class="MImageNew.PreviewPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:controls="using:Microsoft.UI.Xaml.Controls"
+      IsTabStop="True"
+      Background="{ThemeResource EagleCanvasBackgroundBrush}"
+      PreviewKeyDown="OnPageKeyDown">
+    <Page.Resources>
+        <DataTemplate x:Key="FilmstripSquareTemplate">
+            <Grid Width="64" Height="64" Margin="2" CornerRadius="4"
+                  Background="{ThemeResource EagleCardSurfaceBrush}">
+                <Image Stretch="UniformToFill">
+                    <Image.Source>
+                        <BitmapImage UriSource="{Binding}" DecodePixelHeight="140"/>
+                    </Image.Source>
+                </Image>
+            </Grid>
+        </DataTemplate>
+        <DataTemplate x:Key="FilmstripFitTemplate">
+            <Grid Width="64" Height="64" Margin="2" CornerRadius="4"
+                  Background="{ThemeResource EagleCardSurfaceBrush}">
+                <Image Stretch="Uniform">
+                    <Image.Source>
+                        <BitmapImage UriSource="{Binding}" DecodePixelHeight="140"/>
+                    </Image.Source>
+                </Image>
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+
+    <Grid Background="{ThemeResource EagleCanvasBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="44"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Eagle 4.0 44px Studio Preview Top Toolbar (.toolbar) -->
+        <Border Grid.Row="0"
+                Height="44"
+                Padding="12,0"
+                Background="{ThemeResource EagleWorkbenchBackgroundBrush}"
+                BorderBrush="{ThemeResource EagleBorderSubtleBrush}"
+                BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left: Back Button -->
+                <Button x:Name="BackButton"
+                        Grid.Column="0"
+                        Click="OnBackClick"
+                        Style="{StaticResource EagleToolbarButtonStyle}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE72B;" FontSize="12"/>
+                        <TextBlock x:Name="BackLabel" FontSize="12"/>
+                    </StackPanel>
+                </Button>
+
+                <!-- Center-Left: File Name -->
+                <TextBlock x:Name="FileNameText"
+                           Grid.Column="1"
+                           VerticalAlignment="Center"
+                           Margin="16,0"
+                           FontSize="13"
+                           FontWeight="SemiBold"
+                           Foreground="{ThemeResource EagleTextPrimaryBrush}"
+                           TextTrimming="CharacterEllipsis"/>
+
+                <!-- Right: Capsule Zoom Bar & Action Buttons -->
+                <StackPanel Grid.Column="2"
+                            Orientation="Horizontal"
+                            Spacing="8"
+                            VerticalAlignment="Center">
+                    <!-- Eagle Zoom Capsule -->
+                    <Border CornerRadius="4"
+                            Padding="2"
+                            Background="{ThemeResource EagleCardSurfaceBrush}"
+                            BorderBrush="{ThemeResource EagleBorderSubtleBrush}"
+                            BorderThickness="1">
+                        <StackPanel Orientation="Horizontal" Spacing="2">
+                            <Button x:Name="ZoomOutButton"
+                                    Click="OnZoomOutClick"
+                                    Style="{StaticResource EagleIconButtonStyle}"
+                                    Width="28"
+                                    Height="28"
+                                    FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                    Content="&#xE71F;"/>
+                            <Button x:Name="ZoomResetButton"
+                                    Click="OnZoomResetClick"
+                                    Height="28"
+                                    Padding="8,0"
+                                    CornerRadius="4"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Foreground="{ThemeResource EagleTextPrimaryBrush}">
+                                <TextBlock x:Name="ZoomText"
+                                           Text="100%"
+                                           FontSize="12"
+                                           FontWeight="SemiBold"
+                                           Typography.NumeralAlignment="Tabular"
+                                           MinWidth="40"
+                                           TextAlignment="Center"/>
+                            </Button>
+                            <Button x:Name="ZoomInButton"
+                                    Click="OnZoomInClick"
+                                    Style="{StaticResource EagleIconButtonStyle}"
+                                    Width="28"
+                                    Height="28"
+                                    FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                    Content="&#xE8A3;"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Button x:Name="FavoriteButton"
+                            Click="OnFavoriteClick"
+                            Style="{StaticResource EagleIconButtonStyle}"
+                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                            Content="&#xE006;"/>
+
+                    <Button x:Name="InfoButton"
+                            Click="OnInfoClick"
+                            Style="{StaticResource EagleIconButtonStyle}"
+                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                            Content="&#xE946;"/>
+
+                    <Button x:Name="MoreButton"
+                            Style="{StaticResource EagleIconButtonStyle}"
+                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                            Content="&#xE712;">
+                        <Button.Flyout>
+                            <MenuFlyout>
+                                <MenuFlyoutItem x:Name="OpenFileMenuItem" Click="OnOpenFileClick">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE8A7;"/>
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem x:Name="ShowInFileExplorerMenuItem" Click="OnOpenInExplorerClick">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE838;"/>
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutSeparator/>
+                                <MenuFlyoutItem x:Name="CopyItem" Click="OnCopyClick">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE8C8;"/>
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem x:Name="CopyFilenameMenuItem" Click="OnCopyFileNameClick">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE8C8;"/>
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem x:Name="ToggleDetailsMenuItem" Click="OnInfoClick">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE946;"/>
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutSeparator/>
+                                <MenuFlyoutItem x:Name="DeleteItem" Click="OnDeleteClick">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE74D;"/>
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                            </MenuFlyout>
+                        </Button.Flyout>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content Area (#18191C Canvas + Optional Right Eagle Inspector) -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition x:Name="InfoPanelColumn" Width="0"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Image Display Canvas -->
+            <Grid x:Name="ImageSurface"
+                  Grid.Column="0"
+                  Background="{ThemeResource EagleCanvasBackgroundBrush}"
+                  RightTapped="OnPreviewRightTapped"
+                  SizeChanged="OnImageSurfaceSizeChanged">
+                <ScrollViewer x:Name="PreviewScrollViewer"
+                              HorizontalScrollBarVisibility="Hidden"
+                              VerticalScrollBarVisibility="Hidden"
+                              HorizontalScrollMode="Disabled"
+                              VerticalScrollMode="Disabled"
+                              ZoomMode="Disabled"
+                              ViewChanged="OnPreviewScrollViewChanged"
+                              PointerWheelChanged="OnPreviewPointerWheelChanged"
+                              PointerPressed="OnPreviewPointerPressed"
+                              PointerMoved="OnPreviewPointerMoved"
+                              PointerReleased="OnPreviewPointerReleased"
+                              PointerCanceled="OnPreviewPointerReleased"
+                              PointerExited="OnPreviewPointerReleased">
+                    <Grid x:Name="PreviewContentHost" Background="{ThemeResource EagleCanvasBackgroundBrush}">
+                        <Image x:Name="PreviewPlaceholderImage"
+                               Stretch="Uniform"
+                               HorizontalAlignment="Stretch"
+                               VerticalAlignment="Stretch"
+                               IsHitTestVisible="False"/>
+                        <Image x:Name="PreviewImage"
+                               Stretch="Uniform"
+                               Opacity="0"
+                               HorizontalAlignment="Stretch"
+                               VerticalAlignment="Stretch"
+                               DoubleTapped="OnPreviewDoubleTapped"
+                               RightTapped="OnPreviewRightTapped"/>
+                        <!-- OPT-23: 100MP+ 巨幅原图视口流式 1:1 瓦片高清贴图层 -->
+                        <Canvas x:Name="TileOverlayCanvas"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                IsHitTestVisible="False">
+                            <Image x:Name="TileOverlayImage"
+                                   Stretch="Fill"
+                                   Visibility="Collapsed"
+                                   IsHitTestVisible="False"/>
+                        </Canvas>
+                    </Grid>
+                </ScrollViewer>
+
+                <Border x:Name="LoadingStatusPanel"
+                        Visibility="Collapsed"
+                        Background="{ThemeResource EagleWorkbenchBackgroundBrush}"
+                        BorderBrush="{ThemeResource EagleBorderStrongBrush}"
+                        BorderThickness="1"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Padding="16,12"
+                        CornerRadius="6"
+                        IsHitTestVisible="False">
+                    <TextBlock x:Name="LoadingStatusText"
+                               Foreground="{ThemeResource EagleTextPrimaryBrush}"
+                               FontSize="13"
+                               FontWeight="SemiBold"/>
+                </Border>
+
+                <Border x:Name="LoadFailurePanel"
+                        Visibility="Collapsed"
+                        Background="{ThemeResource EagleWorkbenchBackgroundBrush}"
+                        BorderBrush="{ThemeResource EagleBorderStrongBrush}"
+                        BorderThickness="1"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        MaxWidth="640"
+                        Margin="64,12"
+                        Padding="12"
+                        CornerRadius="6">
+                    <StackPanel Spacing="8">
+                        <TextBlock x:Name="LoadFailureText"
+                                   Foreground="{ThemeResource EagleTextPrimaryBrush}"
+                                   FontSize="12"
+                                   TextWrapping="Wrap"
+                                   IsTextSelectionEnabled="True"
+                                   AutomationProperties.LiveSetting="Polite"/>
+                        <Button x:Name="ReloadButton"
+                                Style="{StaticResource EagleToolbarButtonStyle}"
+                                Click="OnRetryImageClick"
+                                HorizontalAlignment="Left"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Left/Right Studio Navigation Buttons -->
+                <Button x:Name="PrevButton"
+                        Click="OnPrevClick"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Width="36"
+                        Height="36"
+                        Margin="16,0,0,0"
+                        CornerRadius="8"
+                        FontSize="14"
+                        Content="&#xE76B;"
+                        FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                        Background="{ThemeResource EagleWorkbenchBackgroundBrush}"
+                        Foreground="{ThemeResource EagleTextPrimaryBrush}"
+                        BorderBrush="{ThemeResource EagleBorderStrongBrush}"
+                        BorderThickness="1"/>
+
+                <Button x:Name="NextButton"
+                        Click="OnNextClick"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Width="36"
+                        Height="36"
+                        Margin="0,0,16,0"
+                        CornerRadius="8"
+                        FontSize="14"
+                        Content="&#xE76C;"
+                        FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                        Background="{ThemeResource EagleWorkbenchBackgroundBrush}"
+                        Foreground="{ThemeResource EagleTextPrimaryBrush}"
+                        BorderBrush="{ThemeResource EagleBorderStrongBrush}"
+                        BorderThickness="1"/>
+
+                <!-- Image Counter Capsule Overlay -->
+                <Border HorizontalAlignment="Left"
+                        VerticalAlignment="Bottom"
+                        Margin="16"
+                        Padding="8,4"
+                        CornerRadius="4"
+                        Background="{ThemeResource EagleWorkbenchBackgroundBrush}"
+                        BorderBrush="{ThemeResource EagleBorderSubtleBrush}"
+                        BorderThickness="1"
+                        IsHitTestVisible="False">
+                    <TextBlock x:Name="ImageCounter"
+                               Foreground="{ThemeResource EagleTextSecondaryBrush}"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Typography.NumeralAlignment="Tabular"/>
+                </Border>
+            </Grid>
+
+            <!-- Eagle Right Inspector Panel (InfoPanel) -->
+            <Grid x:Name="InfoPanel"
+                  Grid.ColumnSpan="2" HorizontalAlignment="Right"
+                  Width="280"
+                  Visibility="Collapsed"
+                  Padding="16"
+                  Background="{ThemeResource EagleWorkbenchBackgroundBrush}"
+                  BorderBrush="{ThemeResource EagleBorderSubtleBrush}"
+                  BorderThickness="1,0,0,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Spacing="12">
+                        <TextBlock x:Name="PhotoPropertiesLabel" Style="{StaticResource EagleInspectorSectionHeaderStyle}"/>
+
+                        <Border Padding="8,6"
+                                CornerRadius="4"
+                                Background="{ThemeResource EagleCardSurfaceBrush}"
+                                BorderBrush="{ThemeResource EagleBorderSubtleBrush}"
+                                BorderThickness="1">
+                            <TextBlock x:Name="InfoFileName"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Foreground="{ThemeResource EagleTextPrimaryBrush}"
+                                       TextWrapping="Wrap"
+                                       IsTextSelectionEnabled="True"/>
+                        </Border>
+
+                        <Border BorderBrush="{ThemeResource EagleBorderSubtleBrush}"
+                                BorderThickness="0,1,0,0"
+                                Padding="0,8,0,0">
+                            <StackPanel Spacing="8">
+                                <TextBlock x:Name="DetailsAndExifLabel" Style="{StaticResource EagleInspectorSectionHeaderStyle}"/>
+                                <Grid RowSpacing="4" ColumnSpacing="8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="72"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock x:Name="SizeLabel" Grid.Row="0" Grid.Column="0" Style="{StaticResource EagleInspectorLabelStyle}"/>
+                                    <TextBlock x:Name="InfoDimensions" Grid.Row="0" Grid.Column="1" Text="-" Style="{StaticResource EagleInspectorValueStyle}"/>
+
+                                    <TextBlock x:Name="FileSizeLabel" Grid.Row="1" Grid.Column="0" Style="{StaticResource EagleInspectorLabelStyle}"/>
+                                    <TextBlock x:Name="InfoFileSize" Grid.Row="1" Grid.Column="1" Text="-" Style="{StaticResource EagleInspectorValueStyle}"/>
+
+                                    <TextBlock x:Name="FormatLabel" Grid.Row="2" Grid.Column="0" Style="{StaticResource EagleInspectorLabelStyle}"/>
+                                    <TextBlock x:Name="InfoFileType" Grid.Row="2" Grid.Column="1" Text="-" Style="{StaticResource EagleInspectorValueStyle}"/>
+
+                                    <TextBlock x:Name="TakenLabel" Grid.Row="3" Grid.Column="0" Style="{StaticResource EagleInspectorLabelStyle}"/>
+                                    <TextBlock x:Name="InfoDateTaken" Grid.Row="3" Grid.Column="1" Text="-" Style="{StaticResource EagleInspectorValueStyle}"/>
+
+                                    <TextBlock x:Name="ModifiedLabel" Grid.Row="4" Grid.Column="0" Style="{StaticResource EagleInspectorLabelStyle}"/>
+                                    <TextBlock x:Name="InfoDate" Grid.Row="4" Grid.Column="1" Text="-" Style="{StaticResource EagleInspectorValueStyle}"/>
+
+                                    <TextBlock x:Name="CameraLabel" Grid.Row="5" Grid.Column="0" Style="{StaticResource EagleInspectorLabelStyle}"/>
+                                    <TextBlock x:Name="InfoCamera" Grid.Row="5" Grid.Column="1" Text="-" Style="{StaticResource EagleInspectorValueStyle}"/>
+
+                                    <TextBlock x:Name="LensLabel" Grid.Row="6" Grid.Column="0" Style="{StaticResource EagleInspectorLabelStyle}"/>
+                                    <TextBlock x:Name="InfoLens" Grid.Row="6" Grid.Column="1" Text="-" Style="{StaticResource EagleInspectorValueStyle}"/>
+
+                                    <TextBlock x:Name="ExposureLabel" Grid.Row="7" Grid.Column="0" Style="{StaticResource EagleInspectorLabelStyle}"/>
+                                    <TextBlock x:Name="InfoExposure" Grid.Row="7" Grid.Column="1" Text="-" Style="{StaticResource EagleInspectorValueStyle}"/>
+
+                                    <TextBlock Grid.Row="8" Grid.Column="0" Text="ISO" Style="{StaticResource EagleInspectorLabelStyle}"/>
+                                    <TextBlock x:Name="InfoISO" Grid.Row="8" Grid.Column="1" Text="-" Style="{StaticResource EagleInspectorValueStyle}"/>
+
+                                    <TextBlock x:Name="ApertureLabel" Grid.Row="9" Grid.Column="0" Style="{StaticResource EagleInspectorLabelStyle}"/>
+                                    <TextBlock x:Name="InfoAperture" Grid.Row="9" Grid.Column="1" Text="-" Style="{StaticResource EagleInspectorValueStyle}"/>
+
+                                    <TextBlock x:Name="LocationLabel" Grid.Row="10" Grid.Column="0" Style="{StaticResource EagleInspectorLabelStyle}"/>
+                                    <TextBlock x:Name="InfoLocation" Grid.Row="10" Grid.Column="1" Text="-" Style="{StaticResource EagleInspectorValueStyle}"/>
+
+                                    <TextBlock x:Name="PathLabel" Grid.Row="11" Grid.Column="0" Style="{StaticResource EagleInspectorLabelStyle}"/>
+                                    <TextBlock x:Name="InfoFilePath" Grid.Row="11" Grid.Column="1" Text="-" Style="{StaticResource EagleInspectorValueStyle}"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border BorderBrush="{ThemeResource EagleBorderSubtleBrush}"
+                                BorderThickness="0,1,0,0"
+                                Padding="0,8,0,0">
+                            <StackPanel Spacing="8">
+                                <TextBlock x:Name="TagsLabel" Style="{StaticResource EagleInspectorSectionHeaderStyle}"/>
+                                <TextBlock x:Name="PreviewNoTagsText"
+                                           FontSize="12"
+                                           Foreground="{ThemeResource EagleTextTertiaryBrush}"/>
+                                <controls:ItemsRepeater x:Name="TagsRepeater">
+                                    <controls:ItemsRepeater.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{ThemeResource EagleSelectedBackgroundBrush}"
+                                                    BorderBrush="{ThemeResource EagleBorderStrongBrush}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="4"
+                                                    Padding="8,3"
+                                                    HorizontalAlignment="Left">
+                                                <TextBlock Text="{Binding}"
+                                                           FontSize="12"
+                                                           Foreground="{ThemeResource EaglePrimaryAccentBrush}"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </controls:ItemsRepeater.ItemTemplate>
+                                    <controls:ItemsRepeater.Layout>
+                                        <controls:StackLayout Orientation="Vertical" Spacing="4"/>
+                                    </controls:ItemsRepeater.Layout>
+                                </controls:ItemsRepeater>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+
+        <!-- Eagle Bottom Filmstrip -->
+        <Border Grid.Row="2"
+                Background="{ThemeResource EagleWorkbenchBackgroundBrush}"
+                BorderBrush="{ThemeResource EagleBorderSubtleBrush}"
+                BorderThickness="0,1,0,0">
+            <Grid x:Name="Filmstrip"
+                  Height="76"
+                  Background="{ThemeResource EagleWorkbenchBackgroundBrush}"
+                  Visibility="Visible">
+                <ListView x:Name="FilmstripList"
+                          SelectionMode="Single"
+                          SelectionChanged="OnFilmstripSelectionChanged"
+                          SizeChanged="OnFilmstripSizeChanged"
+                          ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                          ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                          ScrollViewer.HorizontalScrollMode="Enabled"
+                          ScrollViewer.VerticalScrollMode="Disabled">
+                    <ListView.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ItemsStackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ListView.ItemsPanel>
+                    <ListView.ItemTemplate>
+                        <StaticResource ResourceKey="FilmstripSquareTemplate"/>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

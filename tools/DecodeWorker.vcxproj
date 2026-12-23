@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.Windows.CppWinRT.3.0.260520.1\build\native\Microsoft.Windows.CppWinRT.props" Condition="Exists('..\packages\Microsoft.Windows.CppWinRT.3.0.260520.1\build\native\Microsoft.Windows.CppWinRT.props')" />
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <CppWinRTOptimized>true</CppWinRTOptimized>
+    <MinimalCoreWin>true</MinimalCoreWin>
+    <ProjectGuid>{7DA45086-498E-4665-9BED-06379F29BB46}</ProjectGuid>
+    <VCProjectVersion>17.0</VCProjectVersion><Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion><ProjectName>MImageDecodeWorker</ProjectName>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType><PlatformToolset>v143</PlatformToolset><CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup Label="UserMacros">
+    <CL_MPCount>1</CL_MPCount>
+    <MultiProcMaxCount>1</MultiProcMaxCount>
+    <UseMultiToolTask>false</UseMultiToolTask>
+    <MultiProcCL>false</MultiProcCL>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OutDir>$(MSBuildThisFileDirectory)../_verify_build/decode-worker/$(Configuration)/</OutDir>
+    <IntDir>$(OutDir)obj/$(TargetName)/</IntDir><TargetName>MImageDecodeWorker</TargetName>
+    <!-- The worker builds first. Restore the same manifest and triplet as the app. -->
+    <VcpkgEnableManifest>true</VcpkgEnableManifest>
+    <VcpkgManifestRoot>$(MSBuildThisFileDirectory)..\MImageNew\</VcpkgManifestRoot>
+    <VcpkgApplocalDeps>false</VcpkgApplocalDeps>
+    <DecodeLibSuffix Condition="'$(Configuration)'=='Debug'">debug\</DecodeLibSuffix>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <MultiProcessorCompilation>false</MultiProcessorCompilation>
+      <ProcessorNumber>1</ProcessorNumber>
+      <PrecompiledHeader>Use</PrecompiledHeader><PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>$(IntDir)pch_core.pch</PrecompiledHeaderOutputFile>
+      <WarningLevel>Level4</WarningLevel><LanguageStandard>stdcpp20</LanguageStandard>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <SDLCheck>true</SDLCheck>
+      <ControlFlowGuard>Guard</ControlFlowGuard>
+      <PreprocessorDefinitions>WIN32;_CONSOLE;NOMINMAX;MIMAGE_DECODE_WORKER;$(DecodeExtraDefines);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\MImageNew\pch_core;..\MImageNew;..\MImageNew\vcpkg_installed\x64-windows\x64-windows\include;..\packages\Microsoft.Windows.ImplementationLibrary.1.0.260126.7\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /bigobj /utf-8 /FS</AdditionalOptions><DisableSpecificWarnings>4251;4819;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <CETCompat>true</CETCompat>
+      <AdditionalLibraryDirectories>..\MImageNew\vcpkg_installed\x64-windows\x64-windows\$(DecodeLibSuffix)lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies Condition="'$(Configuration)'=='Debug'">shell32.lib;windowscodecs.lib;ole32.lib;runtimeobject.lib;raw_rd.lib;lcms2.lib;jpeg.lib;zd.lib;jasperd.lib;heif.lib;de265.lib;libx265.lib;turbojpeg.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies Condition="'$(Configuration)'=='Release'">shell32.lib;windowscodecs.lib;ole32.lib;runtimeobject.lib;raw_r.lib;lcms2.lib;jpeg.lib;z.lib;jasper.lib;heif.lib;de265.lib;libx265.lib;turbojpeg.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\MImageNew\pch_core\pch_core.cpp"><PrecompiledHeader>Create</PrecompiledHeader></ClCompile>
+    <ClCompile Include="..\MImageNew\Image\ImageDecoder.cpp" />
+    <ClCompile Include="..\MImageNew\Image\ThumbnailGenerator.cpp" />
+    <ClCompile Include="..\MImageNew\Image\SourceIoGate.cpp" />
+    <ClCompile Include="DecodeWorker.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="..\packages\Microsoft.Windows.CppWinRT.3.0.260520.1\build\native\Microsoft.Windows.CppWinRT.targets" Condition="Exists('..\packages\Microsoft.Windows.CppWinRT.3.0.260520.1\build\native\Microsoft.Windows.CppWinRT.targets')" />
+  <Target Name="CopyRuntime" AfterTargets="Build">
+    <ItemGroup><DecodeRuntime Include="$(MSBuildThisFileDirectory)../MImageNew/vcpkg_installed/x64-windows/x64-windows/$(DecodeLibSuffix)bin/*.dll" /></ItemGroup>
+    <Copy SourceFiles="@(DecodeRuntime)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

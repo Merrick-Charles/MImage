@@ -1,0 +1,38 @@
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release-x64:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check map bridge
+        run: node tools/MapBridgeRegression.cjs
+      - uses: microsoft/setup-msbuild@v2
+      - name: Check out vcpkg
+        uses: actions/checkout@v4
+        with:
+          repository: microsoft/vcpkg
+          ref: eae1680538b86f962455c27abca2aad0dc304a4d
+          path: .work-vcpkg
+          persist-credentials: false
+      - name: Enable vcpkg for MSBuild
+        run: |
+          $env:VCPKG_ROOT = (Resolve-Path .work-vcpkg).Path
+          "VCPKG_ROOT=$env:VCPKG_ROOT" >> $env:GITHUB_ENV
+          .\.work-vcpkg\bootstrap-vcpkg.bat -disableMetrics
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\.work-vcpkg\vcpkg.exe integrate install
+      - name: Restore and build Release x64
+        run: msbuild MImageNew.sln -restore -p:RestorePackagesConfig=true -p:VcpkgAutoBootstrap=false -p:Configuration=Release -p:Platform=x64 -m -v:minimal

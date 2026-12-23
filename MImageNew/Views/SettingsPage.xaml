@@ -1,0 +1,253 @@
+<Page x:Class="MImageNew.SettingsPage" Loaded="OnSettingsLoaded" Unloaded="OnSettingsUnloaded"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer Background="{ThemeResource EagleCanvasBackgroundBrush}">
+        <StackPanel x:Name="RootPanel" MaxWidth="760" Padding="32,24" Spacing="20" HorizontalAlignment="Left">
+            <TextBlock x:Name="SettingsLabel" FontSize="20" FontWeight="SemiBold" Foreground="{ThemeResource EagleTextPrimaryBrush}"/>
+
+            <!-- 外观（1px 细线分组行） -->
+            <Border BorderBrush="{ThemeResource EagleBorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="0,0,0,20">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Name="AppearanceLabel" FontSize="15" FontWeight="SemiBold" Foreground="{ThemeResource EagleTextPrimaryBrush}"/>
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="LanguageLabel" VerticalAlignment="Center" Foreground="{ThemeResource EagleTextSecondaryBrush}"/>
+                        <ComboBox x:Name="LanguageBox" Grid.Column="1" Width="240"
+                                  Style="{StaticResource EagleFilterComboBoxStyle}"
+                                  Height="32" MinHeight="32"
+                                  SelectionChanged="OnLanguageSelectionChanged">
+                            <ComboBoxItem x:Name="FollowSystemOption" Tag="system"/>
+                            <ComboBoxItem Tag="zh-CN" Content="简体中文"/>
+                            <ComboBoxItem Tag="en-US" Content="English"/>
+                        </ComboBox>
+                    </Grid>
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="ThemeLabel" VerticalAlignment="Center" Foreground="{ThemeResource EagleTextSecondaryBrush}"/>
+                        <ComboBox x:Name="ThemeBox"
+                                  Grid.Column="1"
+                                  Width="240"
+                                  Style="{StaticResource EagleFilterComboBoxStyle}"
+                                  Height="32"
+                                  MinHeight="32"
+                                  SelectionChanged="OnThemeSelectionChanged">
+                            <ComboBoxItem x:Name="UseSystemThemeOption" Tag="system"/>
+                            <ComboBoxItem x:Name="LightOption" Tag="light"/>
+                            <ComboBoxItem x:Name="DarkOption" Tag="dark"/>
+                        </ComboBox>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 图库（1px 细线分组行） -->
+            <Border BorderBrush="{ThemeResource EagleBorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="0,0,0,20">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Name="LibraryLabel" FontSize="15" FontWeight="SemiBold" Foreground="{ThemeResource EagleTextPrimaryBrush}"/>
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="ImportFolderLabel" VerticalAlignment="Center" Foreground="{ThemeResource EagleTextSecondaryBrush}"/>
+                        <Button Grid.Column="1"
+                                Style="{StaticResource EagleToolbarButtonStyle}"
+                                Height="32"
+                                Padding="12,4"
+                                Click="OnImportFolderClick">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE8B7;" FontSize="14" Foreground="{ThemeResource EagleTextSecondaryBrush}"/>
+                                <TextBlock x:Name="ChooseFolderLabel" FontSize="13"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                    <TextBlock x:Name="ImportStatusText"
+                               Typography.NumeralAlignment="Tabular"
+                               Foreground="{ThemeResource EagleTextSecondaryBrush}"
+                               TextWrapping="Wrap"
+                               Visibility="Collapsed"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 照片地点识别（1px 细线分组行） -->
+            <Border BorderBrush="{ThemeResource EagleBorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="0,0,0,20">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Name="LocationRecognitionLabel" FontSize="15" FontWeight="SemiBold" Foreground="{ThemeResource EagleTextPrimaryBrush}"/>
+                    <TextBlock x:Name="LocationHelpLabel"
+                               MaxWidth="640"
+                               HorizontalAlignment="Left"
+                               TextWrapping="Wrap"
+                               Foreground="{ThemeResource EagleTextSecondaryBrush}"/>
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="IdentifyLocationsLabel" VerticalAlignment="Center" Foreground="{ThemeResource EagleTextSecondaryBrush}"/>
+                        <ToggleSwitch x:Name="OfflineGeocodingToggle"
+                                      Grid.Column="1"
+                                      Toggled="OnOfflineGeocodingToggled"/>
+                    </Grid>
+                    <TextBlock x:Name="OfflineGeocodingStatusText"
+                               MaxWidth="640"
+                               HorizontalAlignment="Left"
+                               Typography.NumeralAlignment="Tabular"
+                               TextWrapping="Wrap"
+                               Foreground="{ThemeResource EagleTextSecondaryBrush}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 缩略图显示（1px 细线分组行） -->
+            <Border BorderBrush="{ThemeResource EagleBorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="0,0,0,20">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Name="ThumbnailDisplayLabel" FontSize="15" FontWeight="SemiBold" Foreground="{ThemeResource EagleTextPrimaryBrush}"/>
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="ThumbnailAspectRatioLabel" VerticalAlignment="Center" Foreground="{ThemeResource EagleTextSecondaryBrush}"/>
+                        <ComboBox x:Name="ThumbnailAspectBox"
+                                  Grid.Column="1"
+                                  Width="240"
+                                  Style="{StaticResource EagleFilterComboBoxStyle}"
+                                  Height="32"
+                                  MinHeight="32"
+                                  SelectionChanged="OnThumbnailAspectSelectionChanged">
+                            <ComboBoxItem x:Name="CropToSquareOption" Tag="square"/>
+                            <ComboBoxItem x:Name="OriginalAspectRatioOption" Tag="fit"/>
+                        </ComboBox>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- AI 搜索（Tinted Well 工作井） -->
+            <Border Style="{StaticResource EagleSettingsWellStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Name="AiSearchLabel" FontSize="15" FontWeight="SemiBold" Foreground="{ThemeResource EagleTextPrimaryBrush}"/>
+                    <TextBlock x:Name="AiHelpLabel"
+                               MaxWidth="640"
+                               HorizontalAlignment="Left"
+                               TextWrapping="Wrap"
+                               Foreground="{ThemeResource EagleTextSecondaryBrush}"/>
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="AutoConnectOnLaunchLabel" VerticalAlignment="Center" Foreground="{ThemeResource EagleTextSecondaryBrush}"/>
+                        <ToggleSwitch x:Name="AiAutoStartToggle"
+                                      Grid.Column="1"
+                                      Toggled="OnAiAutoStartToggled"/>
+                    </Grid>
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="AiDeviceLabel" VerticalAlignment="Center" Foreground="{ThemeResource EagleTextSecondaryBrush}"/>
+                        <ComboBox x:Name="AiDeviceBox"
+                                  Grid.Column="1"
+                                  Width="280"
+                                  Style="{StaticResource EagleFilterComboBoxStyle}"
+                                  Height="32"
+                                  MinHeight="32"
+                                  SelectionChanged="OnAiDeviceSelectionChanged">
+                            <ComboBoxItem x:Name="AutoDeviceOption" Tag="auto"/>
+                            <ComboBoxItem x:Name="CpuOnlyOption" Tag="cpu"/>
+                        </ComboBox>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="AiStartButton" Style="{StaticResource EaglePrimaryButtonStyle}" Click="OnAiStartClick"/>
+                        <Button x:Name="AiRefreshButton" Style="{StaticResource EagleToolbarButtonStyle}" Height="32" FontSize="13" Click="OnAiConnectClick"/>
+                        <Button x:Name="AiSyncButton" Style="{StaticResource EagleToolbarButtonStyle}" Height="32" FontSize="13" IsEnabled="False" Click="OnAiSyncClick"/>
+                    </StackPanel>
+                    <Expander x:Name="ManualConnectionExpander" HorizontalAlignment="Stretch">
+                        <StackPanel Spacing="12" Padding="0,8,0,0">
+                            <TextBox x:Name="AiPortBox" Width="220"
+                                     HorizontalAlignment="Left" MaxLength="5" TextChanged="OnAiPortChanged"/>
+                            <PasswordBox x:Name="AiTokenBox" Width="360"
+                                         HorizontalAlignment="Left" MaxLength="256" PasswordChanged="OnAiTokenChanged"/>
+                            <TextBlock x:Name="SessionHelpLabel"
+                                       TextWrapping="Wrap" Foreground="{ThemeResource EagleTextSecondaryBrush}"/>
+                            <Button x:Name="AiConnectButton" Style="{StaticResource EagleToolbarButtonStyle}" Height="32" Click="OnAiConnectClick" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </Expander>
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="ProcessQueuedTasksLabel" VerticalAlignment="Center" Foreground="{ThemeResource EagleTextSecondaryBrush}"/>
+                        <ToggleSwitch x:Name="AiIndexToggle"
+                                      Grid.Column="1"
+                                      IsEnabled="False"
+                                      Toggled="OnAiIndexToggled"/>
+                    </Grid>
+                    <Button x:Name="AiRetryButton" Style="{StaticResource EagleToolbarButtonStyle}" Height="32" FontSize="13" IsEnabled="False" Click="OnAiRetryClick" HorizontalAlignment="Left"/>
+                    <TextBlock x:Name="AiStatusText"
+                               MaxWidth="640"
+                               HorizontalAlignment="Left"
+                               Typography.NumeralAlignment="Tabular"
+                               Foreground="{ThemeResource EagleTextPrimaryBrush}"
+                               TextWrapping="Wrap"
+                               AutomationProperties.LiveSetting="Polite"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 运行诊断与日志（Tinted Well 工作井） -->
+            <Border Style="{StaticResource EagleSettingsWellStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Name="DiagnosticsLabel" FontSize="15" FontWeight="SemiBold" Foreground="{ThemeResource EagleTextPrimaryBrush}"/>
+                    <TextBlock x:Name="DiagnosticsHelpLabel"
+                               MaxWidth="640"
+                               HorizontalAlignment="Left"
+                               TextWrapping="Wrap"
+                               Foreground="{ThemeResource EagleTextSecondaryBrush}"/>
+                    <TextBlock x:Name="PerformanceSummaryText"
+                               MaxWidth="640"
+                               HorizontalAlignment="Left"
+                               Typography.NumeralAlignment="Tabular"
+                               Foreground="{ThemeResource EagleTextPrimaryBrush}"
+                               TextWrapping="Wrap"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="RefreshMetricsButton" Style="{StaticResource EagleToolbarButtonStyle}" Height="32" FontSize="13" Click="OnRefreshPerformanceClick"/>
+                        <Button Style="{StaticResource EagleToolbarButtonStyle}" Height="32" Click="OnViewLogClick">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE8A5;" FontSize="12"/>
+                                <TextBlock x:Name="ViewDetailsLabel" FontSize="13"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource EagleToolbarButtonStyle}" Height="32" Click="OnCopyLogClick">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE8C8;" FontSize="12"/>
+                                <TextBlock x:Name="CopyLogsLabel" FontSize="13"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource EagleToolbarButtonStyle}" Height="32" Click="OnOpenLogClick">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE8A7;" FontSize="12"/>
+                                <TextBlock x:Name="OpenFileLabel" FontSize="13"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource EagleToolbarButtonStyle}" Height="32" Click="OnClearLogClick">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE74D;" FontSize="12"/>
+                                <TextBlock x:Name="ClearLabel" FontSize="13"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                    <TextBlock x:Name="LogStatusText"
+                               Foreground="{ThemeResource EagleTextSecondaryBrush}"
+                               TextWrapping="Wrap"
+                               Visibility="Collapsed"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
