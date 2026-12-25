@@ -229,7 +229,7 @@ public:
         return HexLower(digest, sizeof(digest));
     }
 
-    // Naturally orders split parts like default.pmtiles.part1, .part2, ..., .part10.
+    // Naturally orders split parts like CN.pmtiles.part1, .part2, ..., .part10.
     static void SortPartPathsNaturally(std::vector<std::filesystem::path>& paths) {
         auto extractPartNumber = [](const std::filesystem::path& p) -> std::pair<int64_t, std::wstring> {
             const auto name = p.filename().wstring();
@@ -429,7 +429,7 @@ public:
         } else if (firstLower.find(".mbtiles") != std::string::npos) {
             targetName = "default.mbtiles";
         } else {
-            out.error = Tr("请选择 .pmtiles、.mbtiles 或 default.pmtiles.part1/part2 分片文件", "Select .pmtiles, .mbtiles or default.pmtiles.part1/part2 files");
+            out.error = Tr("请选择 .pmtiles、.mbtiles 或 CN.pmtiles.part1/part2 分片文件", "Select .pmtiles, .mbtiles or CN.pmtiles.part1/part2 files");
             return out;
         }
         return AssembleAndVerifyParts(selectedPaths, destDir, targetName, {}, progress, cancel);

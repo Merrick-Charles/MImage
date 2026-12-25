@@ -342,27 +342,27 @@ int main() {
             Require(!badScheme.has_value(), "manifest non-HTTPS URL rejected");
             auto goodManifest = MapTileDownloader::ParseManifestJson(
                 R"({"version":"1","filename":"default.pmtiles","totalSize":15,"sha256":"abc","parts":[
-                    {"name":"default.pmtiles.part1","url":"https://github.com/MImage/MImage/releases/download/map-tiles-v1/default.pmtiles.part1","size":7},
-                    {"name":"default.pmtiles.part2","url":"https://github.com/MImage/MImage/releases/download/map-tiles-v1/default.pmtiles.part2","size":8}
+                    {"name":"CN.pmtiles.part1","url":"https://github.com/Merrick-Charles/MImage/releases/download/map-tiles-v1/CN.pmtiles.part1","size":7},
+                    {"name":"CN.pmtiles.part2","url":"https://github.com/Merrick-Charles/MImage/releases/download/map-tiles-v1/CN.pmtiles.part2","size":8}
                 ]})", &err);
             Require(goodManifest.has_value() && goodManifest->parts.size() == 2 && goodManifest->totalSize == 15,
                 "valid tile manifest parsed");
 
             std::vector<fs::path> unsorted = {
-                folder / L"default.pmtiles.part10",
-                folder / L"default.pmtiles.part2",
-                folder / L"default.pmtiles.part1"
+                folder / L"CN.pmtiles.part10",
+                folder / L"CN.pmtiles.part2",
+                folder / L"CN.pmtiles.part1"
             };
             MapTileDownloader::SortPartPathsNaturally(unsorted);
-            Require(unsorted[0].filename() == L"default.pmtiles.part1" &&
-                    unsorted[1].filename() == L"default.pmtiles.part2" &&
-                    unsorted[2].filename() == L"default.pmtiles.part10",
+            Require(unsorted[0].filename() == L"CN.pmtiles.part1" &&
+                    unsorted[1].filename() == L"CN.pmtiles.part2" &&
+                    unsorted[2].filename() == L"CN.pmtiles.part10",
                 "natural numeric part ordering");
 
             const auto tileTestDir = folder / L"tile-import-test";
             fs::create_directories(tileTestDir, rmEc);
-            const auto p1 = tileTestDir / L"default.pmtiles.part1";
-            const auto p2 = tileTestDir / L"default.pmtiles.part2";
+            const auto p1 = tileTestDir / L"CN.pmtiles.part1";
+            const auto p2 = tileTestDir / L"CN.pmtiles.part2";
             const auto whole = tileTestDir / L"expected.pmtiles";
             const std::string part1Data = "PMTiles\x03\x00\x01\x02";
             const std::string part2Data = "payload-bytes-1234567890";

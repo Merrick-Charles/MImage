@@ -114,19 +114,19 @@ The [map-tiles-v1 release][release] covers China and parts of neighboring region
 ### Download in a browser and import locally
 
 1. Download both parts from **Assets** on the [GitHub release page][release] or use the file links below. Keep the original names in one folder. No extraction is needed. For an offline PC, copy both files to that machine.
-2. Open PowerShell in that folder and run `Get-FileHash -Algorithm SHA256 -Path .\default.pmtiles.part1, .\default.pmtiles.part2`. Compare each hash with the table. **Local import checks the header but does not compare hashes against the release manifest.** The first part alone may pass the header check.
+2. Open PowerShell in that folder and run `Get-FileHash -Algorithm SHA256 -Path .\CN.pmtiles.part1, .\CN.pmtiles.part2`. Compare each hash with the table. **Local import checks the header but does not compare hashes against the release manifest.** The first part alone may pass the header check.
 3. Choose **Map → Import Tiles**, hold **Ctrl** to select both parts together and click **Open**. MImage orders and joins the parts and refreshes the map. If you already have a complete `.pmtiles` or `.mbtiles` archive, select just that file. Never select multiple independent maps together.
 
 | File | Bytes | SHA-256 |
 | --- | ---: | --- |
-| [`default.pmtiles.part1`][part1] | 1,717,986,918 | `6918615bf1c3c6713839b42176b4dd24dd0d368a918316d25ac84d2192456db7` |
-| [`default.pmtiles.part2`][part2] | 1,574,338,624 | `5e034f03323448c4c1e183d87755abf188588f1d637a7771540d9c9a77c35938` |
+| [`CN.pmtiles.part1`][part1] | 1,717,986,918 | `6918615bf1c3c6713839b42176b4dd24dd0d368a918316d25ac84d2192456db7` |
+| [`CN.pmtiles.part2`][part2] | 1,574,338,624 | `5e034f03323448c4c1e183d87755abf188588f1d637a7771540d9c9a77c35938` |
 | Merged `default.pmtiles` | 3,292,325,542 | `753c2af82780bfe9046f669172e726546bc7f6cde9fec65c0c6b52a2ef70d5f0` |
 
 To merge manually, open **Command Prompt (CMD)** in the folder containing the parts. Make sure the output filename is unused, then run the following commands. Compare the resulting SHA-256 with the table and import only `default.pmtiles`.
 
 ```bat
-copy /-Y /B default.pmtiles.part1+default.pmtiles.part2 default.pmtiles
+copy /-Y /B CN.pmtiles.part1+CN.pmtiles.part2 default.pmtiles
 certutil -hashfile default.pmtiles SHA256
 ```
 
@@ -142,7 +142,7 @@ $json = curl.exe -fsSL --retry 3 "$base/manifest.json"
 if ($LASTEXITCODE -ne 0) { throw 'Manifest download failed' }
 $manifest = ($json -join "`n") | ConvertFrom-Json -ErrorAction Stop
 foreach ($n in 1, 2) {
-    $name = "default.pmtiles.part$n"
+    $name = "CN.pmtiles.part$n"
     $file = Join-Path $dir $name
     $part = @($manifest.parts | Where-Object { $_.name -eq $name })
     if ($part.Count -ne 1 -or $part[0].sha256 -notmatch '^[a-f0-9]{64}$') {
@@ -219,8 +219,8 @@ Use sources that permit offline downloads and retain the data attribution. The [
 
 [release]: https://github.com/Merrick-Charles/MImage/releases/tag/map-tiles-v1
 [manifest]: https://github.com/Merrick-Charles/MImage/releases/download/map-tiles-v1/manifest.json
-[part1]: https://github.com/Merrick-Charles/MImage/releases/download/map-tiles-v1/default.pmtiles.part1
-[part2]: https://github.com/Merrick-Charles/MImage/releases/download/map-tiles-v1/default.pmtiles.part2
+[part1]: https://github.com/Merrick-Charles/MImage/releases/download/map-tiles-v1/CN.pmtiles.part1
+[part2]: https://github.com/Merrick-Charles/MImage/releases/download/map-tiles-v1/CN.pmtiles.part2
 [pmtiles-cli]: https://github.com/protomaps/go-pmtiles/releases/latest
 [builds]: https://maps.protomaps.com/builds/
 [extract]: https://docs.protomaps.com/pmtiles/cli#extract

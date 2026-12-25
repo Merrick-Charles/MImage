@@ -111,19 +111,19 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\MImage-v1.1.0-win-x64-Portable.zip
 ### 用浏览器下载并本地导入
 
 1. 在 [GitHub 发布页][release] 的 **Assets** 中下载下表两个分片，或直接点击文件名。保留原名，放进同一个文件夹，无需解压。离线安装时把两个文件一起复制到目标电脑。
-2. 在分片所在文件夹打开 PowerShell，运行 `Get-FileHash -Algorithm SHA256 -Path .\default.pmtiles.part1, .\default.pmtiles.part2`，逐项对照下表。**本地导入会检查文件头，但不会对照发布清单核验 SHA-256。** 只选第一个分片也可能通过文件头检查。
+2. 在分片所在文件夹打开 PowerShell，运行 `Get-FileHash -Algorithm SHA256 -Path .\CN.pmtiles.part1, .\CN.pmtiles.part2`，逐项对照下表。**本地导入会检查文件头，但不会对照发布清单核验 SHA-256。** 只选第一个分片也可能通过文件头检查。
 3. 打开 **地图 → 本地导入**，按住 **Ctrl** 同时选中两个分片，再点 **打开**。应用会自动排序、合并并刷新地图。已有完整的 `.pmtiles` 或 `.mbtiles` 文件时，只选这一个文件。不要混选多个独立地图包。
 
 | 文件 | 字节数 | SHA-256 |
 | --- | ---: | --- |
-| [`default.pmtiles.part1`][part1] | 1,717,986,918 | `6918615bf1c3c6713839b42176b4dd24dd0d368a918316d25ac84d2192456db7` |
-| [`default.pmtiles.part2`][part2] | 1,574,338,624 | `5e034f03323448c4c1e183d87755abf188588f1d637a7771540d9c9a77c35938` |
+| [`CN.pmtiles.part1`][part1] | 1,717,986,918 | `6918615bf1c3c6713839b42176b4dd24dd0d368a918316d25ac84d2192456db7` |
+| [`CN.pmtiles.part2`][part2] | 1,574,338,624 | `5e034f03323448c4c1e183d87755abf188588f1d637a7771540d9c9a77c35938` |
 | 合并后 `default.pmtiles` | 3,292,325,542 | `753c2af82780bfe9046f669172e726546bc7f6cde9fec65c0c6b52a2ef70d5f0` |
 
 如需手动合并，在分片目录打开 **命令提示符（CMD）**，确认目录中没有同名输出文件，再执行下方命令。核对合并文件的 SHA-256 后，单独导入 `default.pmtiles` 即可。
 
 ```bat
-copy /-Y /B default.pmtiles.part1+default.pmtiles.part2 default.pmtiles
+copy /-Y /B CN.pmtiles.part1+CN.pmtiles.part2 default.pmtiles
 certutil -hashfile default.pmtiles SHA256
 ```
 
@@ -139,7 +139,7 @@ $json = curl.exe -fsSL --retry 3 "$base/manifest.json"
 if ($LASTEXITCODE -ne 0) { throw 'Manifest download failed' }
 $manifest = ($json -join "`n") | ConvertFrom-Json -ErrorAction Stop
 foreach ($n in 1, 2) {
-    $name = "default.pmtiles.part$n"
+    $name = "CN.pmtiles.part$n"
     $file = Join-Path $dir $name
     $part = @($manifest.parts | Where-Object { $_.name -eq $name })
     if ($part.Count -ne 1 -or $part[0].sha256 -notmatch '^[a-f0-9]{64}$') {
@@ -216,8 +216,8 @@ irm https://raw.githubusercontent.com/Merrick-Charles/MImage/main/tools/FetchMap
 
 [release]: https://github.com/Merrick-Charles/MImage/releases/tag/map-tiles-v1
 [manifest]: https://github.com/Merrick-Charles/MImage/releases/download/map-tiles-v1/manifest.json
-[part1]: https://github.com/Merrick-Charles/MImage/releases/download/map-tiles-v1/default.pmtiles.part1
-[part2]: https://github.com/Merrick-Charles/MImage/releases/download/map-tiles-v1/default.pmtiles.part2
+[part1]: https://github.com/Merrick-Charles/MImage/releases/download/map-tiles-v1/CN.pmtiles.part1
+[part2]: https://github.com/Merrick-Charles/MImage/releases/download/map-tiles-v1/CN.pmtiles.part2
 [pmtiles-cli]: https://github.com/protomaps/go-pmtiles/releases/latest
 [builds]: https://maps.protomaps.com/builds/
 [extract]: https://docs.protomaps.com/pmtiles/cli#extract

@@ -110,19 +110,19 @@ El paquete [map-tiles-v1][release] cubre China y zonas vecinas (73,4°–135,2°
 ### Descargar con el navegador e importar los archivos
 
 1. Descarga las dos partes desde **Assets** en la [página de GitHub][release] o con los enlaces de la tabla. Guarda ambos archivos en la misma carpeta con sus nombres originales, sin descomprimirlos. Si el equipo de destino no tiene conexión, copia allí los dos archivos.
-2. Abre PowerShell en esa carpeta y ejecuta `Get-FileHash -Algorithm SHA256 -Path .\default.pmtiles.part1, .\default.pmtiles.part2`. Compara cada valor con la tabla. **La importación local comprueba la cabecera, pero no compara los valores SHA-256 con el manifiesto.** La primera parte por sí sola puede superar la comprobación de cabecera.
+2. Abre PowerShell en esa carpeta y ejecuta `Get-FileHash -Algorithm SHA256 -Path .\CN.pmtiles.part1, .\CN.pmtiles.part2`. Compara cada valor con la tabla. **La importación local comprueba la cabecera, pero no compara los valores SHA-256 con el manifiesto.** La primera parte por sí sola puede superar la comprobación de cabecera.
 3. En **Map → Import Tiles**, mantén pulsada **Ctrl**, selecciona las dos partes y pulsa **Abrir**. MImage las ordena, las une y actualiza el mapa. Si ya tienes un archivo completo `.pmtiles` o `.mbtiles`, selecciona solo ese archivo. Evita seleccionar varios mapas independientes a la vez.
 
 | Archivo | Bytes | SHA-256 |
 | --- | ---: | --- |
-| [`default.pmtiles.part1`][part1] | 1,717,986,918 | `6918615bf1c3c6713839b42176b4dd24dd0d368a918316d25ac84d2192456db7` |
-| [`default.pmtiles.part2`][part2] | 1,574,338,624 | `5e034f03323448c4c1e183d87755abf188588f1d637a7771540d9c9a77c35938` |
+| [`CN.pmtiles.part1`][part1] | 1,717,986,918 | `6918615bf1c3c6713839b42176b4dd24dd0d368a918316d25ac84d2192456db7` |
+| [`CN.pmtiles.part2`][part2] | 1,574,338,624 | `5e034f03323448c4c1e183d87755abf188588f1d637a7771540d9c9a77c35938` |
 | Unido `default.pmtiles` | 3,292,325,542 | `753c2af82780bfe9046f669172e726546bc7f6cde9fec65c0c6b52a2ef70d5f0` |
 
 Para unir las partes manualmente, abre el **Símbolo del sistema (CMD)** en la carpeta de descarga. Comprueba que el nombre de salida esté libre y ejecuta estos comandos. Compara el SHA-256 con la tabla e importa solo `default.pmtiles`.
 
 ```bat
-copy /-Y /B default.pmtiles.part1+default.pmtiles.part2 default.pmtiles
+copy /-Y /B CN.pmtiles.part1+CN.pmtiles.part2 default.pmtiles
 certutil -hashfile default.pmtiles SHA256
 ```
 
@@ -138,7 +138,7 @@ $json = curl.exe -fsSL --retry 3 "$base/manifest.json"
 if ($LASTEXITCODE -ne 0) { throw 'Manifest download failed' }
 $manifest = ($json -join "`n") | ConvertFrom-Json -ErrorAction Stop
 foreach ($n in 1, 2) {
-    $name = "default.pmtiles.part$n"
+    $name = "CN.pmtiles.part$n"
     $file = Join-Path $dir $name
     $part = @($manifest.parts | Where-Object { $_.name -eq $name })
     if ($part.Count -ne 1 -or $part[0].sha256 -notmatch '^[a-f0-9]{64}$') {
@@ -215,8 +215,8 @@ Usa fuentes que permitan descargas sin conexión y conserva la atribución de lo
 
 [release]: https://github.com/Merrick-Charles/MImage/releases/tag/map-tiles-v1
 [manifest]: https://github.com/Merrick-Charles/MImage/releases/download/map-tiles-v1/manifest.json
-[part1]: https://github.com/Merrick-Charles/MImage/releases/download/map-tiles-v1/default.pmtiles.part1
-[part2]: https://github.com/Merrick-Charles/MImage/releases/download/map-tiles-v1/default.pmtiles.part2
+[part1]: https://github.com/Merrick-Charles/MImage/releases/download/map-tiles-v1/CN.pmtiles.part1
+[part2]: https://github.com/Merrick-Charles/MImage/releases/download/map-tiles-v1/CN.pmtiles.part2
 [pmtiles-cli]: https://github.com/protomaps/go-pmtiles/releases/latest
 [builds]: https://maps.protomaps.com/builds/
 [extract]: https://docs.protomaps.com/pmtiles/cli#extract
